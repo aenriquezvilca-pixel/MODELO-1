@@ -1,0 +1,435 @@
+const { useState, useEffect, useRef } = React;
+const h = React.createElement;
+const WA = "51982581941";
+const wa = (t) => `https://wa.me/${WA}?text=${encodeURIComponent(t)}`;
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* Datos reales de fibertel.com.pe (captura del cliente). Si cambian, se editan aquí. */
+const DIST = [
+  { id: "cayma", n: "Cayma", p: 89 },
+  { id: "cc", n: "Cerro Colorado", p: 80 },
+  { id: "jlb", n: "José Luis Bustamante y Rivero", p: 25 },
+  { id: "yura", n: "Yura y Cono Norte", p: 60 },
+  { id: "rs", n: "Parque Industrial de Río Seco", p: 70 },
+];
+const IMPL = [
+  { id: "zam", n: "Arequipa – Zamacola", p: 60 },
+  { id: "ped", n: "Arequipa – Pedregal", p: 40 },
+  { id: "ssb", n: "Cusco – San Sebastián", p: 25 },
+  { id: "ilo", n: "Moquegua – Ilo", p: 40 },
+  { id: "esp", n: "Cusco – Espinar", p: 30 },
+];
+/* Carrusel a pantalla completa. Cada diapositiva usa videos/clip-N.mp4 si existe; si no, la animación en canvas.
+   Opcional: img/slide-N.jpg como fondo. "hc" es el color de acento de cada escena (R,G,B). */
+const SLIDES = [
+  { t: "Internet dedicado para ", hl: "empresas", d: "Conexión estable y soporte técnico local para sedes, oficinas y entidades del Estado.", a: "Solicitar cotización", c1: "#050d24", c2: "#1f6feb", hc: "90,170,255" },
+  { t: "Fibra óptica para tu ", hl: "hogar", d: "Streaming, teletrabajo y juegos en línea sin cortes, en Cayma, Cerro Colorado y alrededores.", a: "Consultar mi zona", c1: "#2a0f2e", c2: "#ff8a3d", hc: "255,170,90" },
+  { t: "Internet para ", hl: "eventos", d: "Conectividad temporal de alto rendimiento para eventos corporativos y transmisiones.", a: "Cotizar mi evento", c1: "#1a0836", c2: "#9b4dff", hc: "190,140,255" },
+  { t: "Enlaces de datos entre ", hl: "sedes", d: "Une tus oficinas con enlaces estables y monitoreados.", a: "Pedir un enlace", c1: "#031f24", c2: "#12c8a5", hc: "70,235,200" },
+];
+const SERV = {
+  Empresas: [["Internet dedicado", "Ancho de banda exclusivo para tu operación."], ["Enlaces de datos", "Conecta sedes con enlaces estables y seguros."], ["Soporte técnico", "Técnicos en Arequipa para incidencias y mantenimiento."]],
+  Hogar: [["Fibra óptica", "Velocidad para streaming, clases virtuales y trabajo remoto."], ["Red inalámbrica", "Cobertura donde la fibra todavía no llega."], ["Gaming y streaming", "Conexión estable para jugar y ver sin interrupciones."]],
+  Negocios: [["Internet empresarial", "Plan para tiendas, estudios y pymes."], ["Conectividad para eventos", "Internet temporal con instalación y retiro."], ["Seguridad y gestión de flotas", "Soluciones para proteger y controlar tu operación."]],
+};
+/* Textos tomados de fibertel.com.pe: confirmar con el cliente antes de publicar. */
+const CASOS = [
+  ["TRC Comercial", "Rodolfo Benites", "Jefe de Sucursal Sur", "Casi todo en la tienda requiere internet, y tiene que ser rápido."],
+  ["ICC Perú", "", "Jefe de TI", "Nos permitió mantener comunicación constante entre todas nuestras sedes."],
+  ["Familia Raptor", "", "Gerente General", "La estabilidad de la conexión fue clave para nuestro crecimiento."],
+  ["Cámara de Comercio Arequipa", "", "Presidente", "Fibertel es nuestro aliado estratégico en cada evento y feria anual."],
+];
+/* Redes oficiales de Fibertel */
+const SOCIAL = [["f", "Facebook", "https://www.facebook.com/fibertel.pe"], ["IG", "Instagram", "https://www.instagram.com/fibertel.networks/"], ["▶", "YouTube", "https://www.youtube.com/@fibertelnetworks1787"]];
+const RESP = [
+  ["⚙", "Instalación técnica", "Visita a tu local o domicilio con personal capacitado."],
+  ["☎", "Soporte local", "Técnicos en Arequipa y atención por WhatsApp."],
+  ["⌁", "Red propia", "Fibra óptica o red inalámbrica según tu zona."],
+  ["✓", "Cotización clara", "Te confirmamos el plan antes de instalar."],
+];
+
+function useInView() {
+  const ref = useRef(null), [seen, setSeen] = useState(false);
+  useEffect(() => {
+    const io = new IntersectionObserver(([e]) => e.isIntersecting && (setSeen(true), io.disconnect()), { threshold: 0.15 });
+    ref.current && io.observe(ref.current);
+    return () => io.disconnect();
+  }, []);
+  return [ref, seen];
+}
+const Bar = ({ p, go }) => h("div", { className: "bar", role: "img", "aria-label": `Cobertura ${p}%` }, h("i", { style: { width: go ? p + "%" : 0, "--w": p + "%" } }));
+function Count({ to, go, suffix = "" }) {
+  const [v, setV] = useState(0);
+  useEffect(() => {
+    if (!go) return;
+    if (reduce) return setV(to);
+    let s; const f = (t) => { s = s || t; const k = Math.min((t - s) / 1200, 1); setV(Math.round(to * k)); k < 1 && requestAnimationFrame(f); };
+    requestAnimationFrame(f);
+  }, [go]);
+  return h("b", null, v + suffix);
+}
+
+/* Foto real con efecto al pasar el mouse. Si el archivo no existe, se oculta y se ve el fondo de color. */
+function Photo({ src, alt, cls = "", lazy = true }) {
+  return h("figure", { className: "zoom " + cls }, h("img", { src, alt, loading: lazy ? "lazy" : "eager", onError: (e) => { const p = e.target.closest(".ph") || e.target.parentNode; p.style.display = "none"; } }));
+}
+
+/* Logo vectorial: globo de puntos + Fibertel Networks. Toma el color del texto del enlace .logo (blanco sobre la foto, oscuro con el menú blanco). */
+const LOGO_DOTS = (() => { const o = [], s = 7.2, R = 25; for (let r = -4; r <= 4; r++) for (let c = -4; c <= 4; c++) { const x = c * s + (r & 1 ? s / 2 : 0), y = r * s * 0.866, d = Math.hypot(x, y); if (d <= R) o.push([x + 28, y + 28, 2.75 - (d / R) * 1.05]); } return o; })();
+function Logo() {
+  return h("svg", { className: "lgo", viewBox: "0 0 200 56", role: "img", "aria-label": "Fibertel Networks" },
+    h("g", { className: "lgd" }, LOGO_DOTS.map(([x, y, r], i) => h("circle", { key: i, cx: x.toFixed(1), cy: y.toFixed(1), r: r.toFixed(2) }))),
+    h("text", { x: 71, y: 37, className: "lgt", transform: "skewX(-8)" }, "Fibertel"),
+    h("text", { x: 196, y: 50, className: "lgn", textAnchor: "end" }, "NETWORKS"));
+}
+
+function Header() {
+  const [open, setOpen] = useState(false), [sc, setSc] = useState(false);
+  useEffect(() => { const f = () => { setSc(scrollY > 40); document.documentElement.style.setProperty("--sp", scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight)); }; f(); addEventListener("scroll", f, { passive: true }); return () => removeEventListener("scroll", f); }, []);
+  const tab = (k) => { window.dispatchEvent(new CustomEvent("tab", { detail: k })); location.hash = "servicios"; };
+  const links = [["inicio", "Inicio"], ["/nosotros", "Nosotros"], ["servicios", "Servicios"], ["cobertura", "Cobertura"], ["casos", "Clientes"], ["contacto", "Contacto"]];
+  return h("div", { className: "hd" + (sc || open ? " solid" : "") },
+    h("div", { className: "top" }, h("div", { className: "wrap" },
+      h("div", { className: "ct" }, h("a", { href: "tel:+51982581941" }, "☎ 982 581 941"), h("a", { href: "mailto:info@fibertel.com.pe" }, "✉ info@fibertel.com.pe")),
+      h("div", { className: "r" }, [["WA", "WhatsApp", wa("Hola, quiero información")], ["f", "Facebook", "https://www.facebook.com/fibertel.pe"], ["IG", "Instagram", "https://www.instagram.com/fibertel.networks/"], ["▶", "YouTube", "https://www.youtube.com/@fibertelnetworks1787"]].map(([s, n, u]) => h("a", { key: n, className: "so", href: u, target: "_blank", rel: "noopener", "aria-label": n }, s))))),
+    h("header", null, h("div", { className: "wrap" },
+      h("a", { className: "logo", href: "#inicio", "aria-label": "Fibertel Networks, inicio" }, h(Logo)),
+      h("button", { className: "burger", "aria-expanded": open, onClick: () => setOpen(!open) }, "Menú"),
+      h("nav", { className: open ? "open" : "", onClick: () => setOpen(false) },
+        links.map(([id, n]) => id === "/nosotros" ? h("div", { key: id, className: "dd" }, h("a", { href: "#/nosotros" }, n + " ▾"), h("div", { className: "sub" }, h("a", { href: "#/nosotros" }, "Quiénes somos"), h("a", { href: "#/nosotros/equipo" }, "Nuestro equipo"))) : id === "servicios" ? h("div", { key: id, className: "dd" }, h("a", { href: "#servicios" }, n + " ▾"), h("div", { className: "sub" }, h("a", { href: "#servicios" }, "Todos los servicios"), h("a", { href: "#/servicios/internet-empresarial" }, "Internet empresarial"))) : h("a", { key: id, href: "#" + id }, n)),
+        h("a", { className: "btn cta", href: wa("Hola, quiero contacto rápido") }, "Contacto rápido")))));
+}
+
+/* Escenas animadas en canvas (se ven mientras no haya video, o debajo del video mientras carga) */
+const SCENES = ["red", "hogar", "evento", "enlaces"]; /* fondo animado de respaldo mientras no haya foto: la antena con ondas que llegan a las casas es la 2 */
+const rgb = (C, a) => `rgba(${C},${a})`;
+const dot = (x, px, py, r, c) => { x.fillStyle = c; x.beginPath(); x.arc(px, py, r, 0, 7); x.fill(); };
+function ambient(x, W, H, t, C) {
+  const g = x.createRadialGradient(W * (0.72 + 0.08 * Math.sin(t * 0.3)), H * 0.38, 0, W * 0.72, H * 0.38, W * 0.5);
+  g.addColorStop(0, rgb(C, 0.3)); g.addColorStop(1, rgb(C, 0)); x.fillStyle = g; x.fillRect(0, 0, W, H);
+  for (let i = 0; i < 9; i++) {
+    const y = H * (0.12 + i * 0.085) + Math.sin(t * 0.6 + i) * 12, px = (((t * 0.08 + i * 0.137) % 1.25) - 0.15) * W;
+    x.strokeStyle = rgb(C, 0.07); x.lineWidth = 1; x.beginPath(); x.moveTo(0, y); x.lineTo(W, y); x.stroke();
+    const gr = x.createLinearGradient(px - 170, 0, px, 0); gr.addColorStop(0, rgb(C, 0)); gr.addColorStop(1, rgb(C, 0.6));
+    x.strokeStyle = gr; x.lineWidth = 2; x.beginPath(); x.moveTo(px - 170, y); x.lineTo(px, y); x.stroke(); dot(x, px, y, 2.4, "#fff");
+  }
+}
+const tower = (x, cx, ty, gy, k, C) => {
+  x.strokeStyle = "#d8f1f5"; x.lineWidth = 2; x.beginPath(); x.moveTo(cx - 30 * k, gy); x.lineTo(cx, ty); x.lineTo(cx + 30 * k, gy);
+  for (let y = ty + 44 * k; y < gy; y += 44 * k) { const w = ((y - ty) / (gy - ty)) * 30 * k; x.moveTo(cx - w, y); x.lineTo(cx + w, y); } x.stroke(); dot(x, cx, ty, 6, `rgb(${C})`);
+};
+const S = {
+  red(x, W, H, t, P, C) {
+    const L = Math.max(190, W * 0.13);
+    P.forEach((p, i) => { p.x += Math.sin(t + i) * 0.3; p.y += Math.cos(t * 0.8 + i) * 0.3; });
+    for (let i = 0; i < P.length; i++) for (let j = i + 1; j < P.length; j++) {
+      const a = P[i], b = P[j], d = Math.hypot(a.x - b.x, a.y - b.y);
+      if (d < L) { x.strokeStyle = rgb(C, 0.28 * (1 - d / L)); x.lineWidth = 1; x.beginPath(); x.moveTo(a.x, a.y); x.lineTo(b.x, b.y); x.stroke();
+        if ((i + j) % 5 === 0) { const k = (t * 0.5 + i * 0.13) % 1; dot(x, a.x + (b.x - a.x) * k, a.y + (b.y - a.y) * k, 2.8, "#fff"); } }
+    }
+    P.forEach((p) => { dot(x, p.x, p.y, 7, rgb(C, 0.12)); dot(x, p.x, p.y, 2.6, rgb(C, 0.95)); });
+  },
+  hogar(x, W, H, t, P, C) {
+    const k = Math.max(1, H / 760), tx = W * 0.74, ty = H * 0.28, gy = H * 0.86; x.lineWidth = 2;
+    for (let n = 0; n < 4; n++) { const r = ((t * 60 + n * 80) % 320) * k; x.strokeStyle = rgb(C, 0.55 * (1 - r / (320 * k))); x.beginPath(); x.arc(tx, ty, r, Math.PI * 0.1, Math.PI * 0.9); x.stroke(); }
+    tower(x, tx, ty, gy, k, C);
+    const hw = 54 * k, step = hw * 1.3, n = Math.ceil((W * 0.66) / step);
+    for (let i = 0; i < n; i++) { const hx = W * 0.34 + i * step, hh = (34 + ((i * 37) % 24)) * k;
+      x.fillStyle = "#08202d"; x.fillRect(hx, gy - hh, hw, hh); x.beginPath(); x.moveTo(hx - 5, gy - hh); x.lineTo(hx + hw / 2, gy - hh - 26 * k); x.lineTo(hx + hw + 5, gy - hh); x.fill();
+      x.fillStyle = rgb(C, 0.4 + 0.45 * Math.sin(t * 2 + i)); x.fillRect(hx + hw * 0.38, gy - hh + 10 * k, 13 * k, 13 * k); }
+    x.fillStyle = "#050f19"; x.fillRect(0, gy, W, H - gy);
+  },
+  evento(x, W, H, t, P, C) {
+    const cols = [C, "100,220,255"];
+    for (let n = 0; n < 5; n++) { x.save(); x.translate(W * (0.12 + 0.19 * n), -10); x.rotate(Math.sin(t * 0.7 + n * 1.7) * 0.5);
+      const g = x.createLinearGradient(0, 0, 0, H * 1.1); g.addColorStop(0, rgb(cols[n % 2], 0.4)); g.addColorStop(1, rgb(cols[n % 2], 0)); x.fillStyle = g;
+      x.beginPath(); x.moveTo(-8, 0); x.lineTo(-130, H * 1.1); x.lineTo(130, H * 1.1); x.lineTo(8, 0); x.fill(); x.restore(); }
+    P.forEach((p) => { x.fillStyle = `rgba(255,255,255,${0.3 + 0.55 * Math.abs(Math.sin(t * 3 + p.p * 9))})`; x.fillRect(p.x, H * 0.78 + (p.y / H) * H * 0.18, 3, 6); });
+  },
+  enlaces(x, W, H, t, P, C) {
+    const k = Math.max(1, H / 760), gy = H * 0.86, B = [[0.44, 160], [0.62, 250], [0.8, 195]];
+    B.forEach(([f, hh], i) => { hh *= k; const bx = W * f; x.fillStyle = "#08202d"; x.fillRect(bx - 38 * k, gy - hh, 76 * k, hh);
+      for (let r = 0; r < hh / (26 * k) - 1; r++) for (let c = 0; c < 3; c++) { x.fillStyle = rgb(C, 0.15 + 0.4 * Math.abs(Math.sin(t + r * c + i))); x.fillRect(bx - 28 * k + c * 21 * k, gy - hh + 12 * k + r * 26 * k, 11 * k, 13 * k); } });
+    for (let i = 0; i < 2; i++) { const a = [W * B[i][0], gy - B[i][1] * k], b = [W * B[i + 1][0], gy - B[i + 1][1] * k], m = [(a[0] + b[0]) / 2, Math.min(a[1], b[1]) - 80 * k];
+      x.strokeStyle = rgb(C, 0.5); x.lineWidth = 2; x.beginPath(); x.moveTo(a[0], a[1]); x.quadraticCurveTo(m[0], m[1], b[0], b[1]); x.stroke();
+      const q = (t * 0.45 + i * 0.5) % 1, u = 1 - q; dot(x, u * u * a[0] + 2 * u * q * m[0] + q * q * b[0], u * u * a[1] + 2 * u * q * m[1] + q * q * b[1], 5, "#fff"); }
+    x.fillStyle = "#050f19"; x.fillRect(0, gy, W, H - gy);
+  },
+};
+function Scene({ type, on, C }) {
+  const cv = useRef(null);
+  useEffect(() => {
+    const c = cv.current, x = c.getContext("2d"); let raf, t = 0, W, H, P = [];
+    const size = () => { const d = devicePixelRatio || 1; W = c.offsetWidth; H = c.offsetHeight; c.width = W * d; c.height = H * d; x.setTransform(d, 0, 0, d, 0, 0); P = Array.from({ length: Math.max(28, Math.round((W * H) / 30000)) }, () => ({ x: Math.random() * W, y: Math.random() * H, p: Math.random() })); };
+    size(); addEventListener("resize", size);
+    const draw = () => { t += 0.016; x.clearRect(0, 0, W, H); ambient(x, W, H, t, C); S[type](x, W, H, t, P, C); if (on && !reduce) raf = requestAnimationFrame(draw); };
+    draw();
+    return () => { cancelAnimationFrame(raf); removeEventListener("resize", size); };
+  }, [type, on]);
+  return h("canvas", { ref: cv, className: "scn", "aria-hidden": true });
+}
+
+function Hero() {
+  const [i, setI] = useState(0), [play, setPlay] = useState(!reduce), [ok, setOk] = useState([]), ms = 7000, n = SLIDES.length;
+  const mv = (e) => { if (reduce) return; const r = e.currentTarget.getBoundingClientRect(); e.currentTarget.style.setProperty("--mx", ((e.clientX - r.left) / r.width - 0.5) * 2); e.currentTarget.style.setProperty("--my", ((e.clientY - r.top) / r.height - 0.5) * 2); };
+  useEffect(() => {
+    if (!play) return;
+    const t = setTimeout(() => setI((i + 1) % n), ms);
+    return () => clearTimeout(t);
+  }, [i, play]);
+  const go = (k) => setI((k + n) % n);
+  const vr = useRef([]);
+  useEffect(() => { vr.current.forEach((v, k) => { if (!v) return; if (k === i && !reduce) { v.currentTime = 0; v.play().catch(() => {}); } else v.pause(); }); }, [i]);
+  return h("section", { className: "hero", id: "inicio", "aria-roledescription": "carrusel", onMouseMove: mv },
+    SLIDES.map((s, k) => h("div", { key: k, className: "sl s" + (k + 1) + (k === i ? " on" : "") + (ok[k] ? " hasph" : ""), "aria-hidden": k !== i, style: { "--c1": s.c1, "--c2": s.c2, "--hc": s.hc } },
+      h("div", { className: "pw" }, h("img", { src: `img/slide-${k + 1}.jpg`, alt: "", loading: k === 0 ? "eager" : "lazy", onLoad: () => setOk((o) => { const c = [...o]; c[k] = true; return c; }), onError: (e) => (e.target.style.display = "none") })),
+      !ok[k] && h(Scene, { type: SCENES[k], on: k === i, C: s.hc }),
+      h("video", { className: "vid", ref: (el) => (vr.current[k] = el), src: `videos/clip-${k + 1}.mp4`, muted: true, loop: true, playsInline: true, preload: k === 0 ? "auto" : "metadata", "aria-hidden": true,
+        onLoadedData: (e) => e.target.classList.add("ok"), onError: (e) => (e.target.style.display = "none") }),
+            h("div", { className: "wrap txt" },
+        h("span", { className: "eb" }, "Fibertel Networks · Arequipa"),
+        h("h1", null, ...fxWords(s.t, 0, true), h("span", { className: "hl" }, ...fxWords(s.hl, s.t.trim().split(/\s+/).length, false))), h("p", { className: "d" }, s.d),
+        h("div", { className: "row" },
+          h("a", { className: "btn cta", href: wa("Hola, quiero: " + s.a), tabIndex: k === i ? 0 : -1 }, s.a),
+          h("a", { className: "btn line", href: "#servicios", tabIndex: k === i ? 0 : -1 }, "Ver servicios"))))),
+    play && h("i", { className: "prog", key: i, style: { "--d": ms + "ms" } }),
+    h(HeroChips),
+    h("button", { className: "arr l", onClick: () => go(i - 1), "aria-label": "Anterior" }, "‹"),
+    h("button", { className: "arr r", onClick: () => go(i + 1), "aria-label": "Siguiente" }, "›"),
+    h("a", { className: "cue", href: "#servicios" }, "0" + (i + 1) + " / 0" + n, h("b", { "aria-hidden": true }, "↓")),
+    h("div", { className: "dots" },
+      SLIDES.map((_, k) => h("button", { key: k, "aria-label": "Ir a la diapositiva " + (k + 1), "aria-current": k === i, onClick: () => setI(k) })),
+      h("button", { className: "pz", onClick: () => setPlay(!play), "aria-label": play ? "Pausar" : "Reproducir" }, play ? "❚❚" : "▶")));
+}
+
+/* Soluciones: modelo con titular grande, pestañas, 4 tarjetas y foto. Textos de Empresas tomados de la web actual; Hogar y Negocios, CONFIRMAR con el cliente. */
+const SOL = {
+  Empresas: { img: 1, alt: "Infraestructura de red para empresas", t: "Infraestructura de red para empresas que no pueden detenerse.", d: "Conectividad dedicada, interconexión de sedes y soluciones a medida para escalar tu operación con confianza.", more: "Ver más", link: "#/servicios/internet-empresarial", cards: [
+    ["Conectividad", "Banda ancha para empresas", "Planes simétricos de alta capacidad con SLA garantizado para mantener tus operaciones activas las 24 horas."],
+    ["Infraestructura", "Interconexión de sedes", "Enlaza tus oficinas, almacenes y puntos operativos en una red privada segura, estable y de bajo retardo."],
+    ["Campo y obra", "Internet para proyectos", "Conectividad temporal o permanente para obras, campamentos mineros y zonas sin cobertura convencional."],
+    ["Fibra óptica", "Implementación GPON", "Despliega redes de fibra óptica pasiva en tus instalaciones para un ancho de banda ilimitado y escalable."]] },
+  Hogar: { img: 4, alt: "Internet de fibra óptica para el hogar", t: "Internet para tu casa, sin cortes.", d: "Fibra óptica o red inalámbrica según tu zona, con instalación y soporte técnico local en Arequipa.", more: "Consultar", cards: [
+    ["Fibra óptica", "Fibra óptica para el hogar", "Velocidad para streaming, clases virtuales y trabajo remoto."],
+    ["Inalámbrico", "Red inalámbrica", "Cobertura donde la fibra todavía no llega."],
+    ["Entretenimiento", "Gaming y streaming", "Conexión estable para jugar y ver sin interrupciones."],
+    ["Instalación", "Instalación a domicilio", "Visita técnica a tu casa y soporte local cuando lo necesites."]] },
+  Negocios: { img: 7, alt: "Internet para negocios y eventos", t: "Internet para tu negocio, tu tienda o tu evento.", d: "Conectividad rápida para vender, cobrar y transmitir sin interrupciones.", more: "Consultar", cards: [
+    ["Pymes", "Internet empresarial", "Plan para tiendas, estudios y pequeñas empresas."],
+    ["Eventos", "Conectividad para eventos", "Internet temporal con instalación y retiro."],
+    ["Seguridad", "Seguridad y gestión de flotas", "Soluciones para proteger y controlar tu operación."],
+    ["Soporte", "Soporte técnico", "Técnicos en Arequipa para incidencias y mantenimiento."]] },
+};
+function Services() {
+  const [tab, setTab] = useState("Empresas");
+  useEffect(() => { const f = (e) => setTab(e.detail); addEventListener("tab", f); return () => removeEventListener("tab", f); }, []);
+  const s = SOL[tab];
+  return h("section", { id: "servicios", className: "sol" }, h("div", { className: "wrap" },
+    h("h2", { className: "sol-h" }, "Encuentra soluciones adecuadas para ti."),
+    h("div", { className: "sol-tabs", role: "tablist", "aria-label": "Tipo de cliente" }, Object.keys(SOL).map((k) => h("button", { key: k, role: "tab", "aria-selected": tab === k, onClick: () => setTab(k) }, k))),
+    h("div", { className: "sol-body", role: "tabpanel", key: tab },
+      h("div", { className: "sol-txt" }, h("h3", null, s.t), h("p", { className: "lead" }, s.d),
+        h("div", { className: "sol-grid" }, s.cards.map(([g, t, d], k) =>
+          h("article", { key: t, style: { animationDelay: k * 80 + "ms" } }, h("span", { className: "tg" }, g), h("h4", null, t), h("p", null, d),
+            h("a", { href: s.link || wa("Hola, quiero información sobre " + t) }, s.more + " ›"))))),
+      h("figure", { className: "zoom sol-photo" }, h("img", { src: `img/servicio-${s.img}.jpg`, alt: s.alt, loading: "lazy", onError: (e) => (e.target.parentNode.style.display = "none") })))));
+}
+function ServicesV1() {
+  const [tab, setTab] = useState("Empresas");
+  useEffect(() => { const f = (e) => setTab(e.detail); addEventListener("tab", f); return () => removeEventListener("tab", f); }, []);
+  return h("section", { id: "servicios" }, h("div", { className: "wrap" },
+    h("span", { className: "kick" }, "Servicios"),
+    h("h2", null, "Conectividad que te respalda"),
+    h("p", { className: "lead" }, "Elige quién eres y mira qué podemos instalar."),
+    h("div", { className: "tabs", role: "tablist" }, Object.keys(SERV).map((k) => h("button", { key: k, role: "tab", "aria-selected": tab === k, onClick: () => setTab(k) }, k))),
+    h("div", { className: "grid", role: "tabpanel", key: tab }, SERV[tab].map(([t, d], k) =>
+      h("article", { className: "card", key: t, style: { animationDelay: k * 90 + "ms" } }, h("figure", { className: "zoom cimg" }, h("img", { src: "img/" + "servicio-" + ({ Empresas: 1, Hogar: 4, Negocios: 7 }[tab] + k) + ".jpg", alt: t, loading: "lazy", onError: (e) => (e.target.parentNode.style.display = "none") })), h("h3", null, t), h("p", null, d))))));
+}
+
+/* Cobertura: barrio de Arequipa con el Misti, la antena y casas que se encienden según el % del distrito elegido */
+/* Beneficios: textos tomados de fibertel.com.pe, confirmar con el cliente. */
+const VENT = [
+  ["Fácil de configurar", "Disfruta de una conectividad sencilla desde el primer momento, con instalación clara y asistencia técnica especializada."],
+  ["Conectividad temporal y remota", "Lleva internet a eventos, obras, zonas rurales o puntos operativos donde necesitas conexión rápida y sin burocracia."],
+  ["Línea dedicada a la oficina en casa", "Mantén tu productividad con una conexión estable, segura y pensada para trabajo remoto de alto rendimiento."],
+  ["Respaldo y continuidad", "Reduce interrupciones con soluciones de respaldo para mantener tu operación siempre activa."],
+];
+function Ventajas() {
+  return h("section", { id: "beneficios", className: "vsec" }, h("div", { className: "wrap" },
+    h("span", { className: "kick" }, "¿Por qué elegirnos?"),
+    h("h2", null, "Beneficios"),
+    h("p", { className: "lead" }, "Soluciones pensadas para adaptarse a cualquier escenario operativo."),
+    h("div", { className: "vt" }, VENT.map(([t, d], k) => h("article", { className: "vc", key: t }, h("span", { className: "vn", "aria-hidden": true }, "0" + (k + 1)), h("h3", null, t), h("p", null, d))))));
+}
+
+/* Cobertura: titular + buscador a la izquierda y tarjeta con dos listas a la derecha (datos reales del cliente) */
+function Coverage() {
+  const [ref, seen] = useInView(), [q, setQ] = useState(""), norm = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+  const nq = norm(q), on = nq.length > 1, hit = (n) => on && norm(n).includes(nq), found = [...DIST, ...IMPL].filter((d) => hit(d.n));
+  const list = (a) => h("ul", null, a.map((d) => h("li", { key: d.id, className: hit(d.n) ? "hit" : "" }, h("div", null, h("span", null, d.n), h(Count, { to: d.p, go: seen, suffix: "%" })), h(Bar, { p: d.p, go: seen }))));
+  return h("section", { className: "white cv", id: "cobertura", ref }, h("div", { className: "wrap cv-g" },
+    h("div", { className: "cv-t" },
+      h("span", { className: "kick" }, "Cobertura Fibertel"),
+      h("h2", null, "Nuestra red está creciendo. ", h("span", null, "Consulta la disponibilidad en tu zona.")),
+      h("p", { className: "lead" }, "Fibertel puede prestar servicio a nivel nacional desde sus sedes en Lima, Arequipa, Cusco, Puno y Moquegua."),
+      h("div", { className: "cs" },
+        h("label", { htmlFor: "cq" }, "Busca tu zona"),
+        h("input", { id: "cq", type: "search", value: q, autoComplete: "off", placeholder: "Ej. Cayma, Yura, Ilo…", onChange: (e) => setQ(e.target.value) }),
+        on && h("p", { className: "cm", role: "status" }, found.length ? found.map((d) => d.n + " " + d.p + "%").join(" · ") : ["No encontramos esa zona en nuestra lista. ", h("a", { key: "a", href: wa("Hola, quiero saber si hay servicio en: " + q) }, "Consúltanos por WhatsApp")])),
+      h("a", { className: "btn", href: wa("Hola, quiero consultar la cobertura en mi zona") }, "Consultar cobertura →")),
+    h("div", { className: "cv-c" },
+      h("div", null, h("h3", null, "Ciudad de Arequipa"), list(DIST)),
+      h("div", null, h("h3", null, "Implementación"), list(IMPL)))));
+}
+function CoverageV1() {
+  const [ref, seen] = useInView(), [sel, setSel] = useState(DIST[0]), [q, setQ] = useState(""), norm = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+  const N = 7, lit = Math.round((sel.p / 100) * N), CIR = 2 * Math.PI * 46;
+  const roofs = ["#e4572e", "#f2a541", "#2e86ab", "#6a994e", "#e4572e", "#f2a541", "#2e86ab"];
+  const hx = (i) => 140 + i * 48;
+  const PIN = { cayma: [38, 73, "#29b6f6"], cc: [48, 67, "#3ddc97"], jlb: [73, 79, "#b388ff"], yura: [83, 70, "#ff9f43"] }, [px, py, pc] = PIN[sel.id];
+  return h("section", { className: "white", id: "cobertura", ref }, h("div", { className: "wrap" },
+    h("span", { className: "kick" }, "Cobertura"),
+    h("h2", null, "Llegamos a tu barrio"),
+    h("p", { className: "lead" }, "Escribe tu distrito o elígelo en la lista y mira cuánta cobertura tiene hoy. Si tu calle aún no aparece, escríbenos."),
+    h("div", { className: "cs" },
+      h("label", { htmlFor: "cq" }, "Escribe tu distrito"),
+      h("input", { id: "cq", type: "search", value: q, autoComplete: "off", placeholder: "Ej. Cayma, Cerro Colorado, Yura…", onChange: (e) => { const v = e.target.value; setQ(v); const m = norm(v).length > 1 && DIST.find((d) => norm(d.n).includes(norm(v))); m && setSel(m); } }),
+      norm(q).length > 1 && !DIST.some((d) => norm(d.n).includes(norm(q))) && h("p", { className: "cm", role: "status" }, "No encontramos ese distrito en nuestra lista. ", h("a", { href: wa("Hola, quiero saber si hay servicio en: " + q) }, "Consúltanos por WhatsApp"))),
+    h("div", { className: "cov2" },
+      h("div", { className: "scene" },
+        h("figure", { className: "zoom covph" }, h("img", { src: "img/empresa.jpg", alt: "Barrio de Arequipa con la antena de Fibertel llevando señal a las casas", loading: "lazy", onError: (e) => (e.target.parentNode.style.display = "none") }), h("svg", { key: "b" + sel.id, className: "beam", viewBox: "0 0 100 100", preserveAspectRatio: "none", "aria-hidden": true }, h("line", { x1: 29, y1: 31, x2: px, y2: py, stroke: pc })), h("i", { key: "p" + sel.id, className: "pin", style: { left: px + "%", top: py + "%", "--pc": pc } })), false && h("svg", { viewBox: "0 0 480 280", role: "img", "aria-label": "Antena de Fibertel enviando señal a las casas con el volcán Misti al fondo" },
+          h("defs", null, h("linearGradient", { id: "sky", x1: 0, y1: 0, x2: 0, y2: 1 }, h("stop", { offset: 0, stopColor: "#9fdcf2" }), h("stop", { offset: 1, stopColor: "#f6fcfd" }))),
+          h("rect", { width: 480, height: 280, fill: "url(#sky)" }),
+          h("circle", { cx: 430, cy: 44, r: 22, fill: "#ffd166" }),
+          h("path", { d: "M150 205L262 78L290 62L318 78L430 205Z", fill: "#7f9bb0" }),
+          h("path", { d: "M258 83L290 62L322 83L308 80L298 93L289 82L279 94L270 81Z", fill: "#fff" }),
+          h("path", { d: "M0 208Q110 168 230 198T480 190V280H0Z", fill: "#dcc8a4" }),
+          h("rect", { y: 222, width: 480, height: 58, fill: "#c9b08a" }),
+          [0, 1, 2].map((k) => h("circle", { key: "w" + k, className: "wv w" + (k + 1), cx: 58, cy: 78, r: 14 })),
+          h("path", { d: "M46 222L58 78L70 222M49 190H67M52 156H64M55 122H61", stroke: "#33495a", strokeWidth: 2.4, fill: "none" }),
+          h("circle", { cx: 58, cy: 78, r: 6, fill: "#ffb703" }),
+          Array.from({ length: N }, (_, i) => i < lit && h("path", { key: "s" + i, className: "sig p" + (i % 3 + 1), d: `M58 78 Q ${(58 + hx(i)) / 2} ${40 + i * 6} ${hx(i) + 17} 178` })),
+          Array.from({ length: N }, (_, i) => h("g", { key: "c" + i, className: i < lit ? "hs on" : "hs" },
+            h("rect", { x: hx(i), y: 192, width: 34, height: 30, fill: i < lit ? "#fff" : "#d3dbe0" }),
+            h("path", { d: `M${hx(i) - 4} 192L${hx(i) + 17} 172L${hx(i) + 38} 192Z`, fill: i < lit ? roofs[i] : "#9aa9b3" }),
+            h("rect", { x: hx(i) + 12, y: 200, width: 10, height: 10, rx: 1, fill: i < lit ? "#ffb703" : "#aab6bd" }),
+            i < lit && h("circle", { cx: hx(i) + 17, cy: 172, r: 3.5, fill: "#00a9b9" })))),
+        h("div", { className: "gauge", style: { "--pc": pc } },
+          h("svg", { viewBox: "0 0 110 110", "aria-hidden": true }, h("circle", { cx: 55, cy: 55, r: 46, className: "rg0" }), h("circle", { cx: 55, cy: 55, r: 46, className: "rg1", style: { strokeDasharray: CIR, strokeDashoffset: CIR * (1 - sel.p / 100) } })),
+          h("strong", null, sel.p + "%"),
+          h("div", { className: "gt" }, h("h3", null, sel.n), h("p", null, "Cobertura actual en el distrito"),
+            h("a", { className: "btn cta", href: wa("Hola, quiero saber si hay servicio en " + sel.n) }, "Consultar disponibilidad")))),
+      h("div", { className: "dl", role: "group", "aria-label": "Elegir distrito" }, DIST.map((d) =>
+        h("button", { key: d.id, className: "dc", "aria-pressed": sel.id === d.id, onClick: () => setSel(d) },
+          h("div", null, h("span", null, d.n), h(Count, { to: d.p, go: seen, suffix: "%" })), h(Bar, { p: d.p, go: seen })))))));
+}
+function CoverageOld() {
+  const [ref, seen] = useInView(), [sel, setSel] = useState(DIST[0]);
+  return h("section", { className: "white", id: "cobertura", ref }, h("div", { className: "wrap" },
+    h("h2", null, "Dónde llega nuestra red"),
+    h("p", { className: "lead" }, "Elige tu distrito y mira cuánta cobertura tiene hoy. Si tu calle aún no aparece, escríbenos."),
+    h("div", { className: "cov" },
+      h("div", { className: "map" },
+        h("svg", { viewBox: "0 0 400 350", role: "img", "aria-label": "Mapa de fibra desde la oficina de Cayma" },
+          h("defs", null, h("radialGradient", { id: "gl" }, h("stop", { offset: "0", stopColor: "#5fe0ee", stopOpacity: ".55" }), h("stop", { offset: "1", stopColor: "#5fe0ee", stopOpacity: "0" }))),
+          [1, 2, 3, 4].map((k) => h("ellipse", { key: "t" + k, className: "topo", cx: 200, cy: 190, rx: k * 55, ry: k * 45 })),
+          DIST.map((d) => h("circle", { key: "g" + d.id, cx: d.x, cy: d.y, r: d.p * 0.55, fill: "url(#gl)", opacity: sel.id === d.id ? 1 : 0.45 })),
+          h("circle", { className: "sonar", cx: 200, cy: 138, r: 14 }), h("circle", { className: "sonar s2", cx: 200, cy: 138, r: 14 }),
+          [[258, 150], [295, 185], [142, 200], [168, 160]].map(([hx, hy], k) => h("g", { key: "hs" + k },
+            h("path", { className: "fiber", d: `M200 138 L${hx} ${hy - 6}` }),
+            h("path", { className: "pulse p" + (k % 3 + 1), d: `M200 138 L${hx} ${hy - 6}` }),
+            h("path", { d: `M${hx - 8} ${hy + 7}V${hy}L${hx} ${hy - 7}L${hx + 8} ${hy}V${hy + 7}Z`, fill: "#0b1b29", stroke: "#5fe0ee", strokeWidth: 1.5 }),
+            h("rect", { x: hx - 2, y: hy + 1, width: 4, height: 4, fill: "#5fe0ee" }))),
+          h("path", { d: "M190 190L200 138L210 190M193 175H207M196 160H204", stroke: "#dff7fa", strokeWidth: 1.6, fill: "none" }), h("circle", { cx: 200, cy: 138, r: 4, fill: "#fff" }),
+          DIST.slice(1).map((d, k) => { const p = `M200 190 Q ${(200 + d.x) / 2 + 20} ${(190 + d.y) / 2 - 25} ${d.x} ${d.y}`; return h("g", { key: d.id }, h("path", { className: "fiber", d: p }), h("path", { className: "pulse p" + (k + 1), d: p })); }),
+          DIST.map((d) => h("g", { key: d.id, onClick: () => setSel(d), style: { cursor: "pointer" } },
+            d.id === "cayma" && h("circle", { className: "hq", cx: d.x, cy: d.y, r: 16, opacity: 0.35 }),
+            h("circle", { className: "node" + (sel.id === d.id ? " sel" : ""), cx: d.x, cy: d.y, r: d.id === "cayma" ? 11 : 8 }),
+            h("text", { x: d.x, y: d.y + 28, textAnchor: "middle" }, d.n + " " + d.p + "%")))),
+        h("div", { className: "chips", role: "group", "aria-label": "Elegir distrito" },
+          DIST.map((d) => h("button", { key: d.id, className: "chip", "aria-pressed": sel.id === d.id, onClick: () => setSel(d) }, d.n))),
+        h("p", { style: { marginTop: 12 } }, h("b", null, sel.n + ": " + sel.p + "% de cobertura"), " ",
+          h("a", { href: wa("Hola, quiero saber si hay servicio en " + sel.n), style: { color: "#ffb703" } }, "Consultar disponibilidad"))),
+      h("ul", { className: "bl" }, DIST.map((d) => h("li", { key: d.id }, h("div", null, h("span", null, d.n), h(Count, { to: d.p, go: seen, suffix: "%" })), h(Bar, { p: d.p, go: seen })))))));
+}
+
+function Mountains() {
+  const r = "M0 250L120 225L240 245L400 215L560 250L720 235L900 255L1050 230L1200 250";
+  return h("svg", { className: "mts", viewBox: "0 0 1200 300", preserveAspectRatio: "none", "aria-hidden": true },
+    h("path", { d: "M0 300V200L140 160L260 115L340 95L430 140L520 190L640 150L760 105L870 85L970 125L1080 175L1200 145V300Z", fill: "#2a6475", opacity: ".45" }),
+    h("path", { d: "M300 300L430 185L520 108L575 66L600 58L625 66L680 108L770 185L900 300Z", fill: "#1b4a5b", opacity: ".85" }),
+    h("path", { d: r + "V300H0Z", fill: "#071622" }),
+    h("path", { className: "fiber", d: r }), h("path", { className: "pulse", d: r }));
+}
+
+function About() {
+  const [ph, setPh] = useState(false);
+  const [ref, seen] = useInView();
+  return h("section", { id: "empresa", className: "about" + (ph ? " hasph" : ""), ref }, h("div", { className: "abg" }, h("img", { src: "img/empresa-fondo.jpg", alt: "", loading: "lazy", onLoad: () => setPh(true), onError: (e) => (e.target.style.display = "none") })), Mountains(), h("div", { className: "wrap" },
+    h("span", { className: "kick" }, "Quiénes somos"),
+    h("h2", null, "Fibertel Networks, hecha en Arequipa"),
+    h("p", { className: "lead" }, "Somos una empresa de telecomunicaciones con oficina en Cayma. Construimos redes de fibra óptica e infraestructura inalámbrica para hogares, empresas y entidades del Estado."),
+    h("div", { className: "stats" },
+      h("div", { className: "stat" }, h("b", null, "Cayma"), h("span", null, "oficina principal en Arequipa")),
+      h("div", { className: "stat" }, h(Count, { to: 5, go: seen }), h("span", null, "zonas con cobertura en Arequipa")),
+      h("div", { className: "stat" }, h("b", null, "Lun–Sáb"), h("span", null, "atención en oficina y por WhatsApp")))));
+}
+
+function Casos() {
+  const tr = useRef(null);
+  const mv = (d) => tr.current.scrollBy({ left: d * 300, behavior: reduce ? "auto" : "smooth" });
+  return h("section", { className: "white", id: "casos" }, h("div", { className: "wrap" },
+    h("div", { className: "head" }, h("div", null, h("span", { className: "kick" }, "Clientes"), h("h2", null, "Historias de éxito"), h("p", { className: "lead" }, "Clientes que ya trabajan con Fibertel.")),
+      h("div", { className: "ctl" }, h("button", { onClick: () => mv(-1), "aria-label": "Anterior" }, "‹"), h("button", { onClick: () => mv(1), "aria-label": "Siguiente" }, "›"))),
+    h("div", { className: "track", ref: tr, tabIndex: 0, "aria-label": "Historias de clientes" }, CASOS.map(([c, n, r, q], k) =>
+      h("article", { className: "case", key: c },
+        h("div", { className: "ph" }, h(Photo, { src: `img/caso-${k + 1}.jpg`, alt: c }), h("b", null, "Caso 0" + (k + 1))),
+        h("div", { className: "bd" }, h("div", { className: "lg" }, h("span", { "aria-hidden": true }, c.split(" ").map((w) => w[0]).slice(0, 2).join("")), h("img", { src: `img/logo-${k + 1}.png`, alt: "Logo de " + c, loading: "lazy", onError: (e) => (e.target.style.display = "none") }), h("em", null, c)), h("p", null, "“" + q + "”"), h("footer", null, h("b", null, n || r), n ? r + ", " + c : c)))))));
+}
+
+function Respaldo() {
+  return h("section", { className: "rsp", id: "respaldo" }, h("div", { className: "wrap" },
+    h("span", { className: "kick" }, "Te respaldamos"),
+    h("h2", null, "Lo que incluye cada instalación"),
+    h("p", { className: "lead" }, "Sin letra chica en lo básico."),
+    h("div", { className: "rg" }, RESP.map(([i, t, d]) => h("article", { key: t }, h("b", { "aria-hidden": true }, i), h("h3", null, t), h("p", null, d)))),
+    h("a", { className: "btn cta", href: wa("Hola, quiero cotizar una instalación") }, "Cotizar mi instalación")));
+}
+
+function Contact() {
+  const [f, setF] = useState({ n: "", z: DIST[0].n, s: "Internet para mi hogar", m: "" });
+  const on = (k) => (e) => setF({ ...f, [k]: e.target.value });
+  const send = (e) => { e.preventDefault(); open(wa(`Hola, soy ${f.n}. Zona: ${f.z}. Servicio: ${f.s}. ${f.m}`), "_blank", "noopener"); };
+  return h("section", { className: "contact", id: "contacto" }, h("div", { className: "wrap cg" },
+    h("div", null, h("span", { className: "kick" }, "Contacto"), h("h2", null, "Cuéntanos qué necesitas"), h("p", { className: "lead" }, "Al enviar, se abre WhatsApp con tu mensaje listo."),
+      h("ul", { className: "dat" },
+        h("li", null, h("b", null, "Oficina"), "Jr. Coronel Víctor Maldonado 111, Of. 102, Cayma, Arequipa"),
+        h("li", null, h("b", null, "Horario"), "Lun a vie 7:00 a 16:30 · Sáb 7:00 a 12:00"),
+        h("li", null, h("b", null, "Teléfonos"), "982 581 941 (WhatsApp) · 950 311 359")), h(Photo, { src: "img/contacto.jpg", alt: "Atención al cliente de Fibertel", cls: "sup" })),
+    h("form", { onSubmit: send },
+      h("label", null, "¿Cómo te llamas?", h("input", { required: true, value: f.n, onChange: on("n"), autoComplete: "name", placeholder: "Ej. María Quispe" })),
+      h("label", null, "Distrito", h("select", { value: f.z, onChange: on("z") }, DIST.map((d) => h("option", { key: d.id }, d.n)))),
+      h("label", null, "Servicio", h("select", { value: f.s, onChange: on("s") }, ["Internet para mi hogar", "Internet dedicado para empresa", "Enlace de datos", "Conectividad para evento"].map((o) => h("option", { key: o }, o)))),
+      h("label", { className: "full" }, "¿Algo más que quieras contarnos?", h("textarea", { rows: 3, value: f.m, onChange: on("m"), placeholder: "Ej. Vivo en Cayma, necesito internet para trabajar desde casa" })),
+      h("button", { className: "btn cta full", type: "submit" }, "Enviar por WhatsApp"))));
+}
+
+function Footer() {
+  return h("footer", { className: "foot" }, h("div", { className: "wrap" },
+    h("div", { className: "fg" },
+      h("div", null, h("a", { className: "logo", href: "#inicio", "aria-label": "Fibertel Networks, inicio" }, h(Logo)), h("p", null, "Soluciones de conectividad para empresas, eventos y proyectos que necesitan estabilidad, velocidad y soporte técnico confiable.")),
+      h("div", null, h("h4", null, "Navegación"), h("ul", null, [["inicio", "Inicio"], ["servicios", "Servicios"], ["cobertura", "Cobertura"], ["casos", "Clientes"], ["contacto", "Contacto"]].map(([id, n]) => h("li", { key: id }, h("a", { href: "#" + id }, n))))),
+      h("div", null, h("h4", null, "Servicios"), h("ul", null, ["Internet dedicado", "Internet empresarial", "Seguridad", "Internet satelital", "Gestión de flotas"].map((s) => h("li", { key: s }, s)))),
+      h("div", null, h("h4", null, "Contacto"), h("ul", null, h("li", null, h("a", { href: "tel:+51982581941" }, "982 581 941")), h("li", null, h("a", { href: "tel:+51950311359" }, "950 311 359")), h("li", null, h("a", { href: "mailto:info@fibertel.com.pe" }, "info@fibertel.com.pe")), h("li", null, "Cayma, Arequipa, Perú"), h("li", { className: "soc" }, SOCIAL.map(([s, n, u]) => h("a", { key: n, href: u, target: "_blank", rel: "noopener", "aria-label": n }, s)))))),
+    h("p", { className: "copy" }, "© " + new Date().getFullYear() + " Fibertel Networks S.A.C. Propuesta de rediseño, Modelo 1.")));
+}
+
+function App() {
+  useFX();
+  const r = useHash();
+  return h(React.Fragment, null, h(Header), h("main", null, r.startsWith("#/servicios/internet-empresarial") ? h(Empresarial) : r.startsWith("#/nosotros/equipo") ? h(Equipo) : r.startsWith("#/nosotros") ? h(Nosotros) : h(React.Fragment, null, h(Hero), h(Marquee), h(Services), h(Ventajas), h(Coverage), h(About), h(Respaldo), h(Casos), h(Contact))), h(Footer),
+    h("div", { className: "fab" },
+      h("a", { className: "c", href: "tel:+51982581941" }, "☎ ", h("span", null, h("small", null, "Llámanos al"), "982 581 941")),
+      h("a", { className: "w", href: wa("Hola, quiero información de ventas") }, "✆ ", h("span", null, h("small", null, "WhatsApp"), "Ventas"))));
+}
+ReactDOM.createRoot(document.getElementById("root")).render(h(App));

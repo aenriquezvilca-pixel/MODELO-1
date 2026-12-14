@@ -1,0 +1,35 @@
+/* Mejoras Modelo 2: estilos de Beneficios, Historias, controles del hero y etiquetas del formulario */
+
+/* Formulario con etiquetas visibles */
+.chk label{display:grid;gap:4px;font-weight:800;font-size:.82rem;color:var(--mut)}
+.chk label select{font-weight:600;font-size:1rem}
+
+/* Controles del carrusel del hero */
+.hero .hctl{grid-column:1/-1;display:flex;align-items:center;gap:14px;margin-top:6px}
+.hprog{display:block;flex:1;height:3px;border-radius:3px;background:linear-gradient(var(--sun),var(--sun)) left/0 100% no-repeat,rgba(255,255,255,.22);animation:prog 8s linear forwards}
+@keyframes prog{to{background-size:100% 100%}}
+.hp{flex:none;width:40px;height:40px;border-radius:50%;border:2px solid rgba(255,255,255,.55);background:transparent;color:#fff;font-size:.8rem;cursor:pointer;transition:background .2s,color .2s}
+.hp:hover{background:var(--sun);color:var(--navy);border-color:var(--sun)}
+
+/* Beneficios: contenido siempre visible, numeros completos */
+.ben{background:#fff}
+.bn{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px}
+.bn article{background:var(--bg);border:2px solid var(--line);border-radius:20px;padding:26px;display:grid;gap:10px;align-content:start;transition:transform .25s,border-color .25s,box-shadow .25s}
+.bn article:hover{transform:translateY(-6px);border-color:var(--blue);box-shadow:0 18px 36px rgba(33,71,240,.14)}
+.bn span{display:block;font-size:2.6rem;font-weight:800;line-height:1;color:var(--blue)}
+.bn h3{font-size:1.2rem}
+.bn p{color:var(--mut)}
+
+/* Historias de exito */
+.sh{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:8px}
+.sc{display:flex;gap:8px;margin-bottom:34px}
+.sc button{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:#fff;color:var(--ink);font-size:1.4rem;line-height:1;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.sc button:hover{background:var(--blue);border-color:var(--blue);color:#fff}
+.stk{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 14px}
+.stk article{flex:0 0 min(300px,82%);scroll-snap-align:start;background:#fff;border:2px solid var(--line);border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:16px}
+.stk p{font-size:1.02rem}
+.stk footer{margin-top:auto}
+.stk footer b{display:block}
+.stk footer span{color:var(--mut);font-size:.9rem}
+.av{width:52px;height:52px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:800}
+@media(max-width:520px){.sc{display:none}.sh{margin-bottom:24px}}

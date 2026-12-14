@@ -1,0 +1,35 @@
+FOTOS REALES DEL MODELO 1
+=========================
+Guarda aqui las fotos con ESTOS nombres exactos (JPG). La pagina las detecta sola, no hay que tocar codigo.
+Si falta alguna, ese espacio muestra un fondo de color.
+
+CARRUSEL (horizontales, minimo 1920 x 1080)
+  slide-1.jpg   Empresas  -> equipo de oficina o tecnico en sala de servidores
+  slide-2.jpg   Hogar     -> familia usando laptop, celular o TV en casa
+  slide-3.jpg   Eventos   -> conferencia, escenario con publico
+  slide-4.jpg   Enlaces   -> tecnico de telecomunicaciones / ingeniero de red
+
+HISTORIAS DE EXITO (horizontales, minimo 800 x 600)
+  caso-1.jpg    TRC Comercial   -> tienda con cajero y cliente
+  caso-2.jpg    ICC Peru        -> equipo de TI en oficina
+  caso-3.jpg    Familia Raptor  -> equipo comercial / ejecutivos
+  caso-4.jpg    Camara de Comercio -> evento o feria con publico
+
+CONTACTO (horizontal, minimo 1000 x 750)
+  contacto.jpg  -> persona de soporte con audifonos
+
+DONDE BUSCARLAS (revisa la licencia de cada foto al descargar)
+  https://unsplash.com/s/photos/telecom-technician
+  https://unsplash.com/s/photos/family-using-laptop-at-home
+  https://unsplash.com/s/photos/conference-audience
+  https://unsplash.com/s/photos/network-engineer
+  https://unsplash.com/s/photos/customer-support
+  https://www.pexels.com/search/telecom%20technician/
+  https://www.pexels.com/search/family%20internet/
+  https://www.pexels.com/search/business%20conference/
+
+CONSEJOS
+  - Elige fotos con la persona hacia un lado: el texto del carrusel va a la izquierda.
+  - Prefiere fotos luminosas; la pagina ya les pone un degradado para que el texto se lea.
+  - Pesa cada foto menos de 500 KB (comprimelas en squoosh.app) para que cargue rapido.
+  - Para fotos de clientes reales, necesitas su permiso.

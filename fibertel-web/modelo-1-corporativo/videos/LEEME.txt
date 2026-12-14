@@ -1,0 +1,43 @@
+VIDEOS DEL CARRUSEL (Modelo 1)
+==============================
+
+Guarda aquí 4 videos con estos nombres exactos:
+
+  clip-1.mp4   Internet dedicado para empresas
+  clip-2.mp4   Fibra óptica para tu hogar
+  clip-3.mp4   Internet para eventos
+  clip-4.mp4   Enlaces de datos entre sedes
+
+Formato: MP4 (H.264), 1920x1080 o 1280x720, 6 a 10 segundos, SIN audio, de preferencia menos de 6 MB cada uno.
+Cuando el archivo existe, la página lo reproduce solo y oculta la ilustración. Si no existe, se ve la ilustración con personas.
+No hay que tocar código.
+
+PROMPTS PARA GENERARLOS CON IA (Runway, Kling, Veo, Luma, Pika, Hailuo, etc.)
+Pega cada prompt tal cual. Elige formato horizontal 16:9. Si la herramienta lo permite, pon "text-to-video" y calidad alta.
+
+clip-1.mp4 (empresas)
+  Cinematic shot of a Peruvian female network engineer in a modern data center, holding a tablet and checking server racks
+  with glowing cyan fiber optic cables, a businessman in a suit walking toward her and smiling, slow dolly movement,
+  dark blue and teal color grade, shallow depth of field, no text, no logos, 4K.
+
+clip-2.mp4 (hogar)
+  Cinematic evening shot of a happy Peruvian family on the couch in a cozy living room in Arequipa, parents and a child
+  streaming a movie on a TV and a laptop, warm lights, a small wifi router glowing turquoise, through the window a
+  telecom tower and the Misti volcano at dusk, slow camera push-in, no text, no logos.
+
+clip-3.mp4 (eventos)
+  Cinematic shot of a large corporate event at night, a presenter on stage with a giant LED screen, crowd silhouettes
+  raising their phones, moving spotlights in cyan and magenta, a camera operator streaming live, energetic but smooth
+  camera movement, no readable text, no logos.
+
+clip-4.mp4 (enlaces entre sedes)
+  Cinematic shot of a technician wearing a yellow helmet and safety vest installing a wireless dish on the rooftop of an
+  office building in Arequipa at golden hour, glowing turquoise light beam connecting to another building across the
+  city, slow drone orbit, no text, no logos.
+
+CONSEJOS
+  - Pide "sin texto y sin logos": las IA suelen inventar letras raras.
+  - Revisa las manos y las caras antes de subirlo: si salen deformes, vuelve a generar.
+  - Si pesa mucho, comprímelo con HandBrake (preset "Web > Gmail Large") o en https://www.freeconvert.com/video-compressor
+  - Alternativa gratis sin IA: clips con personas de Pexels o Pixabay ("technician fiber optic", "family streaming", "concert crowd").
+  - Para fotos reales de personas en las tarjetas de Historias de éxito, usa fotos de los clientes reales con su permiso.

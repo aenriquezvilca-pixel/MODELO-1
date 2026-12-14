@@ -1,0 +1,22 @@
+/* Ilustraciones con personas */
+.art{position:absolute;right:1%;bottom:0;height:82%;width:64%;z-index:1;pointer-events:none;filter:drop-shadow(0 24px 40px rgba(0,0,0,.35))}
+.vid.ok ~ .art{display:none}
+.led{animation:ledb 1.8s ease-in-out infinite}
+@keyframes ledb{50%{opacity:.2}}
+.wv{fill:none;stroke:#5fe0ee;stroke-width:2;transform-box:fill-box;transform-origin:center;animation:wvx 3s ease-out infinite;opacity:0}
+@keyframes wvx{0%{transform:scale(.25);opacity:.9}100%{transform:scale(1);opacity:0}}
+.win{animation:wn 4s ease-in-out infinite}
+@keyframes wn{50%{opacity:.45}}
+.beam{transform-box:fill-box;transform-origin:50% 0;animation:bm 3.4s ease-in-out infinite}
+@keyframes bm{50%{opacity:.4;transform:rotate(7deg)}}
+.bob{animation:bobp 1.5s ease-in-out infinite}
+@keyframes bobp{50%{transform:translateY(-7px)}}
+/* tarjetas de historias de éxito */
+.case .ph{height:176px}
+.cart{position:absolute;inset:0;width:100%;height:100%}
+.case .ph::after{z-index:0}
+.case .ph b{z-index:2}
+/* contacto */
+.sup{width:100%;max-width:430px;display:block;margin-top:30px}
+@media(max-width:860px){.art{width:100%;height:44%;right:0;opacity:.95}}
+@media(prefers-reduced-motion:reduce){.led,.wv,.win,.beam,.bob{animation:none!important}.wv{opacity:.4}}

@@ -1,0 +1,44 @@
+IMAGENES PARA EL MODELO 1 (genera cada una con IA y guardala en esta carpeta con ESE nombre)
+==========================================================================================
+Herramientas: Gemini (Imagen / Nano Banana), ChatGPT (imagenes), Copilot Designer, Ideogram, Leonardo.
+Pega el prompt tal cual. Pide formato horizontal 16:9 (las de caso y contacto, 4:3). Guarda como JPG.
+Revisa manos y caras antes de usarlas; si salen deformes, vuelve a generar.
+Al final de cada prompt va "no text, no logos" para que no salgan letras raras.
+
+--- CARRUSEL (16:9) ---
+
+slide-1.jpg  (Empresas)
+Photorealistic photo, two IT professionals in a modern bright office in Peru reviewing a network dashboard on a laptop, glass meeting room, natural light, subjects on the right side with empty space on the left, shallow depth of field, 16:9, no text, no logos
+
+slide-2.jpg  (Hogar)  <- familias con internet en casa
+Photorealistic photo, a happy Peruvian family with parents and two children on a sofa in a cozy living room at dusk, using a laptop, a tablet and a phone, warm lamp light, family on the right side with empty space on the left, a wifi router on the shelf, 16:9, no text, no logos
+
+slide-3.jpg  (Eventos)
+Photorealistic photo, a corporate conference in Arequipa Peru, speaker on stage with a big screen, audience holding phones, stage lights, 16:9, empty space on the left, no text, no logos
+
+slide-4.jpg  (Enlaces)
+Photorealistic photo, a telecommunications technician with helmet and orange safety vest splicing fiber optic cable on a rooftop next to a communications antenna, Arequipa city and Misti volcano in the background, golden hour, 16:9, technician on the right, no text, no logos
+
+--- SECCION "HECHA EN AREQUIPA" (la del fondo azul con montanas) ---
+
+empresa.jpg  (16:9, la antena llega a los hogares)
+Photorealistic aerial photo at dusk of a residential neighborhood in Arequipa Peru, houses with warm lit windows, a telecommunications antenna tower in the foreground, subtle glowing cyan light lines of wireless signal reaching the rooftops of the houses, Misti volcano in the background, cinematic, 16:9, no text, no logos
+
+--- HISTORIAS DE EXITO (4:3) ---
+
+caso-1.jpg  (TRC Comercial)
+Photorealistic photo, cashier serving a customer at a modern retail store checkout with a point of sale screen, bright store interior, 4:3, no text, no logos
+
+caso-2.jpg  (ICC Peru)
+Photorealistic photo, three colleagues in a modern office looking at a screen with a network diagram, IT team, 4:3, no text, no logos
+
+caso-3.jpg  (Familia Raptor)
+Photorealistic photo, a businessman and a businesswoman shaking hands in front of a parked pickup truck and a modern warehouse, 4:3, no text, no logos
+
+caso-4.jpg  (Camara de Comercio)
+Photorealistic photo, a speaker presenting at a trade fair stage in front of a seated audience, conference hall, 4:3, no text, no logos
+
+--- CONTACTO (4:3) ---
+
+contacto.jpg
+Photorealistic photo, friendly customer support agent with a headset smiling at a computer in a bright office, 4:3, no text, no logos
