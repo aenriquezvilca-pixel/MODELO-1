@@ -74,3 +74,58 @@
   .dots{bottom:92px}
 }
 @media(max-height:640px) and (max-width:900px){.txt p.d{display:none}}
+
+/* ===== Logo vectorial ===== */
+.logo{display:inline-flex;align-items:center;--dot:#5fe0ee}
+.hd.solid .logo{--dot:var(--teal)}
+.lgo{height:46px;width:auto;display:block;overflow:visible}
+.lgd circle{fill:var(--dot);animation:tw 3.4s ease-in-out infinite}
+.lgd circle:nth-child(3n+1){animation-delay:-1.1s}
+.lgd circle:nth-child(3n+2){animation-delay:-2.2s}
+.lgd circle:nth-child(5n){animation-delay:-.5s}
+@keyframes tw{0%,100%{opacity:1}50%{opacity:.45}}
+.lgt{font:800 28px Sora,Manrope,system-ui,sans-serif;letter-spacing:-.045em;fill:currentColor}
+.lgn{font:700 7.4px Sora,Manrope,system-ui,sans-serif;letter-spacing:.3em;fill:currentColor;opacity:.85}
+.logo:hover .lgd circle{animation-duration:1.4s}
+.foot .logo .lgo{height:52px}
+@media(max-width:520px){.lgo{height:38px}}
+
+/* ===== Cobertura: titular + tarjeta con dos listas ===== */
+.cv{background:radial-gradient(circle at 95% 10%,rgba(0,169,185,.12),transparent 45%),#fff}
+.cv-g{display:grid;grid-template-columns:1fr 1.15fr;gap:56px;align-items:center}
+.cv-t h2 span{color:var(--teald)}
+.cv-t .cs{margin:0 0 26px}
+.cv-c{background:#f7fafc;border:1px solid var(--line);border-radius:26px;padding:34px;box-shadow:0 26px 56px rgba(7,26,43,.1);display:grid;grid-template-columns:1fr 1fr;gap:36px}
+.cv-c h3{font-size:1.15rem;margin-bottom:20px}
+.cv-c ul{list-style:none;padding:0;display:grid;gap:16px}
+.cv-c li{border-radius:12px;transition:background .25s,box-shadow .25s}
+.cv-c li>div{display:flex;justify-content:space-between;gap:10px;font-weight:600;font-size:.95rem;line-height:1.3}
+.cv-c li>div b{color:var(--teald);font-family:var(--fd)}
+.cv-c li.hit{background:#fff7dd;box-shadow:0 0 0 8px #fff7dd}
+.cv-c .bar{height:10px;margin-top:8px}
+@media(max-width:980px){.cv-g{grid-template-columns:1fr;gap:36px}}
+@media(max-width:560px){.cv-c{grid-template-columns:1fr;padding:26px}}
+
+/* ===== Soluciones: titular, pestañas en pastilla, 4 tarjetas y foto ===== */
+#servicios.sol{background:radial-gradient(ellipse at 85% 0%,rgba(0,169,185,.18),transparent 50%),radial-gradient(ellipse at 0% 100%,rgba(31,111,235,.16),transparent 45%),#050d24;color:#fff;padding:96px 0}
+#servicios.sol::before{display:none}
+.sol-h{text-align:center;margin:0 auto 28px;max-width:20ch;font-size:clamp(2rem,4.4vw,3.2rem);color:#fff}
+.sol-tabs{display:flex;width:max-content;max-width:100%;margin:0 auto 52px;background:#0a1630;border:1px solid rgba(255,255,255,.16);border-radius:99px;padding:5px;gap:4px;overflow-x:auto}
+.sol-tabs button{border:0;background:none;color:#aebdd0;font:700 .95rem var(--fd);padding:12px 28px;border-radius:99px;cursor:pointer;transition:background .25s,color .25s}
+.sol-tabs button:hover{color:#fff}
+.sol-tabs button[aria-selected=true]{background:#fff;color:var(--ink)}
+.sol-body{display:grid;grid-template-columns:1.3fr .7fr;gap:44px;align-items:start;animation:up .6s both}
+.sol-txt h3{font-size:clamp(1.7rem,3.1vw,2.5rem);margin-bottom:14px;text-wrap:balance;color:#fff}
+.sol-txt .lead{color:#c5d3e2;margin-bottom:30px}
+.sol-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.sol-grid article{background:#101f3a;border:1px solid rgba(255,255,255,.1);border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:10px;animation:up .5s both;transition:transform .25s,border-color .25s,background .25s}
+.sol-grid article:hover{transform:translateY(-5px);border-color:var(--teal);background:#132647}
+.sol-grid .tg{align-self:flex-start;background:#000;color:#fff;border-radius:6px;padding:5px 10px;font:800 .68rem var(--fd);letter-spacing:.1em;text-transform:uppercase}
+.sol-grid h4{font:800 1.2rem/1.2 var(--fd);color:#fff;letter-spacing:-.02em}
+.sol-grid p{color:#b4c3d4;font-size:.96rem;line-height:1.6;flex:1;margin:0}
+.sol-grid a{color:#fff;font-weight:800;text-decoration:none;margin-top:6px;align-self:flex-start}
+.sol-grid a:hover{color:var(--acc)}
+.sol-photo{border-radius:26px;aspect-ratio:3/4;position:sticky;top:130px;box-shadow:0 30px 60px rgba(0,0,0,.45)}
+.sol-photo:hover img{transform:scale(1.07);filter:saturate(1.25) brightness(1.06)}
+@media(max-width:980px){.sol-body{grid-template-columns:1fr}.sol-photo{aspect-ratio:16/10;position:static;order:-1}}
+@media(max-width:560px){.sol-grid{grid-template-columns:1fr}.sol-tabs button{padding:11px 18px}}
