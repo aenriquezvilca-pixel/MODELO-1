@@ -298,7 +298,27 @@ function Ventajas() {
 }
 
 /* Cobertura: titular + buscador a la izquierda y tarjeta con dos listas a la derecha (datos reales del cliente) */
+/* Cobertura (diseño nuevo): tarjetas con anillo de avance por zona, en dos grupos */
+function RingG({ p, go }) {
+  const C = 2 * Math.PI * 34;
+  return h("svg", { viewBox: "0 0 80 80", className: "rg2", "aria-hidden": true }, h("circle", { cx: 40, cy: 40, r: 34, className: "r0" }), h("circle", { cx: 40, cy: 40, r: 34, className: "r1" + (p < 50 ? " lo" : ""), style: { strokeDasharray: C, strokeDashoffset: go ? C * (1 - p / 100) : C } }));
+}
 function Coverage() {
+  const [ref, seen] = useInView(), [q, setQ] = useState(""), norm = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+  const nq = norm(q), on = nq.length > 1, hit = (n) => on && norm(n).includes(nq), found = [...DIST, ...IMPL].filter((d) => hit(d.n));
+  const card = (d) => h("article", { key: d.id, className: "zc" + (hit(d.n) ? " hit" : "") }, h("div", { className: "zr" }, h(RingG, { p: d.p, go: seen }), h("b", null, h(Count, { to: d.p, go: seen, suffix: "%" }))), h("h4", null, d.n), h("a", { href: wa("Hola, quiero saber si hay servicio en " + d.n) }, "Consultar →"));
+  return h("section", { className: "cv2", id: "cobertura", ref }, h("div", { className: "wrap" },
+    h("span", { className: "kick" }, "Mapa de servicio"),
+    h("h2", null, "Tu zona, cada vez más conectada"),
+    h("p", { className: "lead" }, "Mira qué tan avanzada está la red de Fibertel en tu distrito. Atendemos a nivel nacional desde nuestras sedes de Lima, Arequipa, Cusco, Puno y Moquegua."),
+    h("div", { className: "cs" },
+      h("label", { htmlFor: "cq" }, "Busca tu zona"),
+      h("input", { id: "cq", type: "search", value: q, autoComplete: "off", placeholder: "Ej. Cayma, Yura, Ilo…", onChange: (e) => setQ(e.target.value) }),
+      on && h("p", { className: "cm", role: "status" }, found.length ? found.map((d) => d.n + " " + d.p + "%").join(" · ") : ["No encontramos esa zona en nuestra lista. ", h("a", { key: "a", href: wa("Hola, quiero saber si hay servicio en: " + q) }, "Consúltanos por WhatsApp")])),
+    h("h3", { className: "zt" }, "Ya conectados en Arequipa"), h("div", { className: "zg" }, DIST.map(card)),
+    h("h3", { className: "zt" }, "En camino"), h("div", { className: "zg soon" }, IMPL.map(card))));
+}
+function CoverageV2() {
   const [ref, seen] = useInView(), [q, setQ] = useState(""), norm = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
   const nq = norm(q), on = nq.length > 1, hit = (n) => on && norm(n).includes(nq), found = [...DIST, ...IMPL].filter((d) => hit(d.n));
   const list = (a) => h("ul", null, a.map((d) => h("li", { key: d.id, className: hit(d.n) ? "hit" : "" }, h("div", null, h("span", null, d.n), h(Count, { to: d.p, go: seen, suffix: "%" })), h(Bar, { p: d.p, go: seen }))));
@@ -483,7 +503,7 @@ function QuickLead() {
 function App() {
   useFX();
   const r = useHash();
-  return h(React.Fragment, null, h(Header), h("main", null, r.startsWith("#/servicios/internet-empresarial") ? h(Empresarial) : r.startsWith("#/nosotros/equipo") ? h(Equipo) : r.startsWith("#/nosotros") ? h(Nosotros) : h(React.Fragment, null, h(Hero), h(QuickLead), h(Marquee), h(Services), h(Ventajas), h(Coverage), h(About), h(Respaldo), h(Casos), h(Contact))), h(Footer),
+  return h(React.Fragment, null, h(Header), h("main", null, r.startsWith("#/servicios/internet-empresarial") ? h(Empresarial) : r.startsWith("#/nosotros/equipo") ? h(Equipo) : r.startsWith("#/nosotros") ? h(Nosotros) : h(React.Fragment, null, h(Hero), h(QuickLead), h(Coverage), h(Services), h(Ventajas), h(About), h(Respaldo), h(Casos), h(Contact))), h(Footer),
     h("div", { className: "fab" },
       h("a", { className: "c", href: "tel:+51982581941" }, "☎ ", h("span", null, h("small", null, "Llámanos al"), "982 581 941")),
       h("a", { className: "w", href: wa("Hola, quiero información de ventas") }, "✆ ", h("span", null, h("small", null, "WhatsApp"), "Ventas"))));
