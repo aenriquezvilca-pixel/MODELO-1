@@ -226,6 +226,17 @@ function Hero() {
       h("button", { className: "pz", onClick: () => setPlay(!play), "aria-label": play ? "Pausar" : "Reproducir" }, play ? "❚❚" : "▶")));
 }
 
+/* Video opcional dentro de una sección: si el archivo existe se ve y se reproduce solo cuando está en pantalla; si no existe, no pasa nada. */
+function Vid({ src }) {
+  const r = useRef(null);
+  useEffect(() => {
+    const v = r.current; if (!v || reduce) return;
+    const io = new IntersectionObserver(([e]) => (e.isIntersecting ? v.play().catch(() => {}) : v.pause()), { threshold: 0.25 });
+    io.observe(v); return () => io.disconnect();
+  }, []);
+  return h("video", { ref: r, className: "vid2", src, muted: true, loop: true, playsInline: true, preload: "metadata", "aria-hidden": true, onLoadedData: (e) => e.target.classList.add("ok"), onError: (e) => (e.target.style.display = "none") });
+}
+
 /* Soluciones: modelo con titular grande, pestañas, 4 tarjetas y foto. Textos de Empresas tomados de la web actual; Hogar y Negocios, CONFIRMAR con el cliente. */
 const SOL = {
   Empresas: { img: 1, alt: "Infraestructura de red para empresas", t: "Infraestructura de red para empresas que no pueden detenerse.", d: "Conectividad dedicada, interconexión de sedes y soluciones a medida para escalar tu operación con confianza.", more: "Ver más", link: "#/servicios/internet-empresarial", cards: [
@@ -256,7 +267,7 @@ function Services() {
         h("div", { className: "sol-grid" }, s.cards.map(([g, t, d], k) =>
           h("article", { key: t, style: { animationDelay: k * 80 + "ms" } }, h("span", { className: "tg" }, g), h("h4", null, t), h("p", null, d),
             h("a", { href: s.link || wa("Hola, quiero información sobre " + t) }, s.more + " ›"))))),
-      h("figure", { className: "zoom sol-photo" }, h("img", { src: `img/servicio-${s.img}.jpg`, alt: s.alt, loading: "lazy", onError: (e) => (e.target.parentNode.style.display = "none") })))));
+      h("figure", { className: "zoom sol-photo" }, h("img", { src: `img/servicio-${s.img}.jpg`, alt: s.alt, loading: "lazy", onError: (e) => (e.target.parentNode.style.display = "none") }), h(Vid, { src: `videos/solucion-${tab.toLowerCase()}.mp4` })))));
 }
 function ServicesV1() {
   const [tab, setTab] = useState("Empresas");
@@ -389,7 +400,7 @@ function Mountains() {
 function About() {
   const [ph, setPh] = useState(false);
   const [ref, seen] = useInView();
-  return h("section", { id: "empresa", className: "about" + (ph ? " hasph" : ""), ref }, h("div", { className: "abg" }, h("img", { src: "img/empresa-fondo.jpg", alt: "", loading: "lazy", onLoad: () => setPh(true), onError: (e) => (e.target.style.display = "none") })), Mountains(), h("div", { className: "wrap" },
+  return h("section", { id: "empresa", className: "about" + (ph ? " hasph" : ""), ref }, h("div", { className: "abg" }, h("img", { src: "img/empresa-fondo.jpg", alt: "", loading: "lazy", onLoad: () => setPh(true), onError: (e) => (e.target.style.display = "none") }), h(Vid, { src: "videos/empresa.mp4" })), Mountains(), h("div", { className: "wrap" },
     h("span", { className: "kick" }, "Quiénes somos"),
     h("h2", null, "Fibertel Networks, hecha en Arequipa"),
     h("p", { className: "lead" }, "Somos una empresa de telecomunicaciones con oficina en Cayma. Construimos redes de fibra óptica e infraestructura inalámbrica para hogares, empresas y entidades del Estado."),

@@ -35,6 +35,17 @@ clip-4.mp4 (enlaces entre sedes)
   office building in Arequipa at golden hour, glowing turquoise light beam connecting to another building across the
   city, slow drone orbit, no text, no logos.
 
+VIDEOS OPCIONALES EN OTRAS SECCIONES (mismo formato, 6 a 10 segundos, sin audio)
+
+  empresa.mp4            Fondo de "Quienes somos": torre, ciudad de Arequipa con el Misti, tecnicos trabajando
+  solucion-empresas.mp4  Pestaña Empresas de Soluciones: centro de datos, fibra, sedes conectadas (vertical o cuadrado)
+  solucion-hogar.mp4     Pestaña Hogar: familia con streaming, router encendido
+  solucion-negocios.mp4  Pestaña Negocios: tienda cobrando, evento transmitiendo
+
+  Si el archivo no existe, la pagina muestra la foto de siempre. No hay que tocar codigo.
+  Los videos de Soluciones se ven en un recuadro vertical (3:4): graba o recorta pensando en eso.
+  Los videos se reproducen solo cuando la seccion esta en pantalla, para no gastar datos.
+
 CONSEJOS
   - Pide "sin texto y sin logos": las IA suelen inventar letras raras.
   - Revisa las manos y las caras antes de subirlo: si salen deformes, vuelve a generar.
