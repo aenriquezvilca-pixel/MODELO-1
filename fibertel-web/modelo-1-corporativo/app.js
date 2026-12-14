@@ -459,10 +459,31 @@ function Footer() {
     h("p", { className: "copy" }, "© " + new Date().getFullYear() + " Fibertel Networks S.A.C. Propuesta de rediseño, Modelo 1.")));
 }
 
+/* Solicitud rápida (debajo del carrusel): pestañas Empresas / Hogar / Negocios y formulario que abre WhatsApp con los datos */
+const QL = {
+  Empresas: { img: "servicio-2", eb: "Fibertel Empresas", t: "Redes y enlaces que no se detienen", s: "Internet dedicado, redes entre sedes y soporte técnico en Arequipa.", n: "Nombre de la empresa o responsable", b: "Solicitar para mi empresa" },
+  Hogar: { img: "servicio-6", eb: "Fibertel Hogar", t: "Internet estable para toda tu familia", s: "Instalamos en tu casa y te acompañamos con soporte local.", n: "Tu nombre completo", b: "Solicitar para mi hogar" },
+  Negocios: { img: "servicio-7", eb: "Fibertel Negocios", t: "Tu negocio siempre conectado", s: "Internet confiable para cobrar, vender y atender sin interrupciones.", n: "Nombre del negocio o responsable", b: "Solicitar para mi negocio" },
+};
+function QuickLead() {
+  const [k, setK] = useState("Negocios"), [f, setF] = useState({ n: "", c: "", d: "", z: DIST[0].n });
+  const q = QL[k], on = (x) => (e) => setF({ ...f, [x]: e.target.value });
+  const send = (e) => { e.preventDefault(); open(wa(`Hola, soy ${f.n}. Quiero Fibertel ${k}. Celular: ${f.c}. Dirección: ${f.d}, ${f.z}.`), "_blank", "noopener"); };
+  return h("section", { className: "ql", id: "solicitar", style: { "--bg": `url(img/${q.img}.jpg)` } }, h("div", { className: "ql-in" },
+    h("div", { className: "ql-tabs", role: "tablist", "aria-label": "Tipo de cliente" }, Object.keys(QL).map((t) => h("button", { key: t, type: "button", role: "tab", "aria-selected": k === t, onClick: () => setK(t) }, t))),
+    h("span", { className: "ql-eb" }, q.eb), h("h2", null, q.t), h("p", null, q.s),
+    h("form", { onSubmit: send },
+      h("input", { required: true, value: f.n, onChange: on("n"), autoComplete: "name", placeholder: q.n, "aria-label": q.n }),
+      h("input", { required: true, type: "tel", inputMode: "tel", value: f.c, onChange: on("c"), autoComplete: "tel", placeholder: "Número de celular", "aria-label": "Número de celular" }),
+      h("input", { required: true, value: f.d, onChange: on("d"), autoComplete: "street-address", placeholder: "Dirección donde necesitas el servicio", "aria-label": "Dirección" }),
+      h("select", { value: f.z, onChange: on("z"), "aria-label": "Distrito" }, DIST.map((d) => h("option", { key: d.id }, d.n))),
+      h("button", { className: "btn cta", type: "submit" }, q.b))));
+}
+
 function App() {
   useFX();
   const r = useHash();
-  return h(React.Fragment, null, h(Header), h("main", null, r.startsWith("#/servicios/internet-empresarial") ? h(Empresarial) : r.startsWith("#/nosotros/equipo") ? h(Equipo) : r.startsWith("#/nosotros") ? h(Nosotros) : h(React.Fragment, null, h(Hero), h(Marquee), h(Services), h(Ventajas), h(Coverage), h(About), h(Respaldo), h(Casos), h(Contact))), h(Footer),
+  return h(React.Fragment, null, h(Header), h("main", null, r.startsWith("#/servicios/internet-empresarial") ? h(Empresarial) : r.startsWith("#/nosotros/equipo") ? h(Equipo) : r.startsWith("#/nosotros") ? h(Nosotros) : h(React.Fragment, null, h(Hero), h(QuickLead), h(Marquee), h(Services), h(Ventajas), h(Coverage), h(About), h(Respaldo), h(Casos), h(Contact))), h(Footer),
     h("div", { className: "fab" },
       h("a", { className: "c", href: "tel:+51982581941" }, "☎ ", h("span", null, h("small", null, "Llámanos al"), "982 581 941")),
       h("a", { className: "w", href: wa("Hola, quiero información de ventas") }, "✆ ", h("span", null, h("small", null, "WhatsApp"), "Ventas"))));
