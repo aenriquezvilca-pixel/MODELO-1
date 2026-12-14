@@ -129,3 +129,21 @@
 .sol-photo:hover img{transform:scale(1.07);filter:saturate(1.25) brightness(1.06)}
 @media(max-width:980px){.sol-body{grid-template-columns:1fr}.sol-photo{aspect-ratio:16/10;position:static;order:-1}}
 @media(max-width:560px){.sol-grid{grid-template-columns:1fr}.sol-tabs button{padding:11px 18px}}
+
+/* ===== Barra superior: Empresas / Hogar / Negocios con iconos, contacto, redes y Tienda ===== */
+.top .wrap{justify-content:space-between;gap:20px}
+.tseg{display:flex;align-items:center;gap:6px}
+.top .tseg button{display:inline-flex;align-items:center;gap:8px;margin:0;padding:6px 14px;border-radius:99px;font:700 .86rem var(--fd);letter-spacing:.01em;transition:background .2s,color .2s}
+.top .tseg button:hover{background:rgba(255,255,255,.14);color:#fff}
+.tr{display:flex;align-items:center;gap:16px}
+.tl{display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:#cfe0ea;font-weight:600;transition:color .2s}
+.tl:hover{color:var(--acc)}
+.ic{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.top .so{width:30px;height:30px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.06);display:grid;place-items:center;color:#fff;transition:background .2s,color .2s,transform .2s,border-color .2s}
+.top .so .ic{width:15px;height:15px}
+.top .so:hover{background:var(--acc);border-color:var(--acc);color:var(--ink);transform:translateY(-2px)}
+.tr .sep{width:1px;height:20px;background:rgba(255,255,255,.28)}
+.tr .so+.so{margin-left:-6px}
+@media(max-width:1000px){.tm{display:none}}
+@media(max-width:860px){.tr .so,.tr .sep,.tr a:last-child{display:none}}
+@media(max-width:620px){.tr{display:none}.tseg{width:100%;justify-content:space-between}.top .tseg button{padding:6px 8px;font-size:.82rem}}

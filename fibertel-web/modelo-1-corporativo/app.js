@@ -83,6 +83,24 @@ function Logo() {
     h("text", { x: 196, y: 50, className: "lgn", textAnchor: "end" }, "NETWORKS"));
 }
 
+/* Iconos de la barra superior (trazo, heredan el color del texto) */
+const ICONS = {
+  building: [["rect", { x: 4, y: 2, width: 16, height: 20, rx: 2 }], ["path", { d: "M9 22v-4h6v4M8 6h.01M12 6h.01M16 6h.01M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M16 14h.01" }]],
+  home: [["path", { d: "M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" }], ["path", { d: "M9 22V12h6v10" }]],
+  shop: [["rect", { x: 2, y: 7, width: 20, height: 14, rx: 2 }], ["path", { d: "M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" }]],
+  phone: [["path", { d: "M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" }]],
+  mail: [["rect", { x: 2, y: 4, width: 20, height: 16, rx: 2 }], ["path", { d: "m22 7-10 6L2 7" }]],
+  wa: [["path", { d: "M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" }]],
+  fb: [["path", { d: "M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" }]],
+  ig: [["rect", { x: 2, y: 2, width: 20, height: 20, rx: 5 }], ["path", { d: "M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" }], ["path", { d: "M17.5 6.5h.01" }]],
+  yt: [["path", { d: "M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z" }], ["path", { d: "M9.75 15.02 15.5 11.75 9.75 8.48z" }]],
+};
+const Ic = ({ n }) => h("svg", { className: "ic", viewBox: "0 0 24 24", "aria-hidden": true }, ICONS[n].map(([t, a], i) => h(t, { key: i, ...a })));
+const TOPSEG = [["Empresas", "building"], ["Hogar", "home"], ["Negocios", "shop"]];
+const TOPSOC = [["wa", "WhatsApp", wa("Hola, quiero información")], ["fb", "Facebook", "https://www.facebook.com/fibertel.pe"], ["ig", "Instagram", "https://www.instagram.com/fibertel.networks/"], ["yt", "YouTube", "https://www.youtube.com/@fibertelnetworks1787"]];
+/* CONFIRMAR con el cliente: enlace real de la tienda. Mientras tanto abre WhatsApp. */
+const TIENDA = wa("Hola, quiero ver los productos de la tienda");
+
 function Header() {
   const [open, setOpen] = useState(false), [sc, setSc] = useState(false);
   useEffect(() => { const f = () => { setSc(scrollY > 40); document.documentElement.style.setProperty("--sp", scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight)); }; f(); addEventListener("scroll", f, { passive: true }); return () => removeEventListener("scroll", f); }, []);
@@ -90,8 +108,14 @@ function Header() {
   const links = [["inicio", "Inicio"], ["/nosotros", "Nosotros"], ["servicios", "Servicios"], ["cobertura", "Cobertura"], ["casos", "Clientes"], ["contacto", "Contacto"]];
   return h("div", { className: "hd" + (sc || open ? " solid" : "") },
     h("div", { className: "top" }, h("div", { className: "wrap" },
-      h("div", { className: "ct" }, h("a", { href: "tel:+51982581941" }, "☎ 982 581 941"), h("a", { href: "mailto:info@fibertel.com.pe" }, "✉ info@fibertel.com.pe")),
-      h("div", { className: "r" }, [["WA", "WhatsApp", wa("Hola, quiero información")], ["f", "Facebook", "https://www.facebook.com/fibertel.pe"], ["IG", "Instagram", "https://www.instagram.com/fibertel.networks/"], ["▶", "YouTube", "https://www.youtube.com/@fibertelnetworks1787"]].map(([s, n, u]) => h("a", { key: n, className: "so", href: u, target: "_blank", rel: "noopener", "aria-label": n }, s))))),
+      h("div", { className: "tseg", role: "group", "aria-label": "Tipo de cliente" }, TOPSEG.map(([k, i]) => h("button", { key: k, type: "button", onClick: () => tab(k) }, h(Ic, { n: i }), k))),
+      h("div", { className: "tr" },
+        h("a", { className: "tl", href: "tel:+51982581941" }, h(Ic, { n: "phone" }), "982 581 941"),
+        h("a", { className: "tl tm", href: "mailto:info@fibertel.com.pe" }, h(Ic, { n: "mail" }), "info@fibertel.com.pe"),
+        h("span", { className: "sep", "aria-hidden": true }),
+        TOPSOC.map(([i, n, u]) => h("a", { key: n, className: "so", href: u, target: "_blank", rel: "noopener", "aria-label": n }, h(Ic, { n: i }))),
+        h("span", { className: "sep", "aria-hidden": true }),
+        h("a", { className: "tl", href: TIENDA, target: "_blank", rel: "noopener" }, "Tienda")))),
     h("header", null, h("div", { className: "wrap" },
       h("a", { className: "logo", href: "#inicio", "aria-label": "Fibertel Networks, inicio" }, h(Logo)),
       h("button", { className: "burger", "aria-expanded": open, onClick: () => setOpen(!open) }, "Menú"),
