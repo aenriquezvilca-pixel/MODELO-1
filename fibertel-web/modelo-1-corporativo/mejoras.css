@@ -90,7 +90,38 @@
 .foot .logo .lgo{height:52px}
 @media(max-width:520px){.lgo{height:38px}}
 
-/* ===== Cobertura: titular + tarjeta con dos listas ===== */
+/* ===== Cobertura compacta (fuente Outfit): una fila de titulo+buscador y un panel con pestañas ===== */
+.cx{padding:60px 0 64px;background:linear-gradient(180deg,#eef8fa 0%,#fff 100%)}
+.cx,.cx *{font-family:Outfit,Sora,system-ui,sans-serif}
+.cx-top{display:flex;justify-content:space-between;align-items:flex-end;gap:28px 40px;flex-wrap:wrap;margin-bottom:26px}
+.cx h2{font-weight:700;font-size:clamp(1.8rem,3.4vw,2.6rem);line-height:1.08;letter-spacing:-.02em;margin:10px 0 8px}
+.cx .lead{margin:0;font-size:1.05rem;color:var(--mut);max-width:46ch}
+.cx .kick{font-weight:600;letter-spacing:.14em}
+.cx .cs.cx-s{margin:0;width:min(400px,100%);max-width:none}
+.cx .cs label{font-weight:600;font-size:.85rem}
+.cx .cs input{border-radius:99px;padding:13px 20px}
+.cx-card{background:#fff;border:1px solid var(--line);border-radius:26px;padding:20px 26px 26px;box-shadow:0 22px 48px rgba(7,26,43,.08);display:grid;gap:18px;justify-items:center}
+.cx-tabs{display:flex;gap:6px;background:#eef4f6;border-radius:99px;padding:5px;max-width:100%;overflow-x:auto}
+.cx-tabs button{display:inline-flex;align-items:center;gap:8px;border:0;background:none;color:var(--mut);font-weight:600;font-size:.95rem;padding:10px 20px;border-radius:99px;cursor:pointer;white-space:nowrap;transition:background .25s,color .25s}
+.cx-tabs button em{font-style:normal;font-size:.78rem;min-width:22px;height:22px;display:inline-grid;place-items:center;border-radius:99px;background:rgba(7,26,43,.08)}
+.cx-tabs button[aria-selected=true]{background:var(--ink);color:#fff}
+.cx-tabs button[aria-selected=true] em{background:rgba(255,255,255,.2)}
+.cx-l{list-style:none;margin:0;padding:0;width:100%;display:grid;grid-template-columns:repeat(5,1fr);gap:10px;animation:up .45s both}
+.cx-l li{display:grid;justify-items:center;gap:8px;padding:12px 6px;border-radius:18px;text-align:center;transition:background .25s,box-shadow .25s}
+.cx-l li.hit{background:#fff7dd;box-shadow:0 0 0 2px #ffd166}
+.cx-l li span{font-weight:600;font-size:.9rem;line-height:1.25;color:var(--ink);max-width:16ch}
+.cx-rw{position:relative;width:88px;height:88px}
+.cx-rw b{position:absolute;inset:0;display:grid;place-items:center;font-weight:700;font-size:1.2rem;color:var(--ink)}
+.cxr{width:100%;height:100%;display:block}
+.cxrb,.cxrf{fill:none;stroke-width:6}
+.cxrb{stroke:#e4edf0}
+.cxrf{stroke-linecap:round;transition:stroke-dashoffset 1.2s cubic-bezier(.2,.7,.2,1);animation:cxring 1.2s cubic-bezier(.2,.7,.2,1) both}
+.cxc-ok{stroke:var(--teal)}
+.cxc-next{stroke:#ffb703}
+@keyframes cxring{from{stroke-dashoffset:163.4}}
+.cx-card .btn{justify-self:center}
+@media(max-width:900px){.cx-l{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:560px){.cx{padding:44px 0 48px}.cx-l{grid-template-columns:repeat(2,1fr)}.cx-card{padding:16px 14px 22px}.cx-tabs button{padding:9px 14px;font-size:.88rem}}
 .cv{background:radial-gradient(circle at 95% 10%,rgba(0,169,185,.12),transparent 45%),#fff}
 .cv-g{display:grid;grid-template-columns:1fr 1.15fr;gap:56px;align-items:center}
 .cv-t h2 span{color:var(--teald)}

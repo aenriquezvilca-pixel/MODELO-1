@@ -312,7 +312,34 @@ function RingG({ p, go }) {
   const C = 2 * Math.PI * 34;
   return h("svg", { viewBox: "0 0 80 80", className: "rg2", "aria-hidden": true }, h("circle", { cx: 40, cy: 40, r: 34, className: "r0" }), h("circle", { cx: 40, cy: 40, r: 34, className: "r1" + (p < 50 ? " lo" : ""), style: { strokeDasharray: C, strokeDashoffset: go ? C * (1 - p / 100) : C } }));
 }
+/* Cobertura compacta: titular y buscador en una fila, y un solo panel con pestañas (Ya conectados / En camino) y círculos de avance */
+function CxRing({ p, go, c }) {
+  const L = 2 * Math.PI * 26;
+  return h("svg", { className: "cxr", viewBox: "0 0 64 64", "aria-hidden": true },
+    h("circle", { cx: 32, cy: 32, r: 26, className: "cxrb" }),
+    h("circle", { cx: 32, cy: 32, r: 26, className: "cxrf cxc-" + c, strokeDasharray: L, strokeDashoffset: go ? L * (1 - p / 100) : L, transform: "rotate(-90 32 32)" }));
+}
 function Coverage() {
+  const [ref, seen] = useInView(), [q, setQ] = useState(""), [tab, setTab] = useState("ok"), norm = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+  const nq = norm(q), on = nq.length > 1, hit = (n) => on && norm(n).includes(nq);
+  const found = [...DIST.map((d) => ({ ...d, t: "ok" })), ...IMPL.map((d) => ({ ...d, t: "next" }))].filter((d) => hit(d.n));
+  useEffect(() => { if (found.length && !found.some((d) => d.t === tab)) setTab(found[0].t); }, [q]);
+  const list = tab === "ok" ? DIST : IMPL;
+  return h("section", { className: "white cx", id: "cobertura", ref }, h("div", { className: "wrap" },
+    h("div", { className: "cx-top" },
+      h("div", null, h("span", { className: "kick" }, "Mapa de servicio"), h("h2", null, "Tu zona, cada vez más conectada"), h("p", { className: "lead" }, "Atendemos a nivel nacional desde Lima, Arequipa, Cusco, Puno y Moquegua.")),
+      h("div", { className: "cs cx-s" },
+        h("label", { htmlFor: "cq" }, "Busca tu zona"),
+        h("input", { id: "cq", type: "search", value: q, autoComplete: "off", placeholder: "Ej. Cayma, Yura, Ilo…", onChange: (e) => setQ(e.target.value) }),
+        on && h("p", { className: "cm", role: "status" }, found.length ? found.map((d) => d.n + " " + d.p + "%").join(" · ") : ["No encontramos esa zona. ", h("a", { key: "a", href: wa("Hola, quiero saber si hay servicio en: " + q) }, "Consúltanos por WhatsApp")]))),
+    h("div", { className: "cx-card" },
+      h("div", { className: "cx-tabs", role: "tablist" }, [["ok", "Ya conectados en Arequipa", DIST.length], ["next", "En camino", IMPL.length]].map(([k, t, n]) => h("button", { key: k, type: "button", role: "tab", "aria-selected": tab === k, onClick: () => setTab(k) }, t, h("em", null, n)))),
+      h("ul", { className: "cx-l", key: tab }, list.map((d) => h("li", { key: d.id, className: hit(d.n) ? "hit" : "" },
+        h("div", { className: "cx-rw" }, h(CxRing, { p: d.p, go: seen, c: tab }), h("b", null, h(Count, { to: d.p, go: seen, suffix: "%" }))),
+        h("span", null, d.n)))),
+      h("a", { className: "btn", href: wa("Hola, quiero consultar si hay servicio en mi zona") }, "Consultar mi zona por WhatsApp"))));
+}
+function CoverageV2() {
   const [ref, seen] = useInView(), [q, setQ] = useState(""), norm = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
   const nq = norm(q), on = nq.length > 1, hit = (n) => on && norm(n).includes(nq), found = [...DIST, ...IMPL].filter((d) => hit(d.n));
   const card = (d) => h("div", { key: d.id, className: "zw" + (hit(d.n) ? " hit" : "") }, h("span", { className: "zn" }, d.n), h("div", { className: "zbar" }, h("i", { className: d.p < 50 ? "lo" : "", style: { width: seen ? d.p + "%" : 0 } })), h("b", { className: "zp" }, h(Count, { to: d.p, go: seen, suffix: "%" })), h("a", { href: wa("Hola, quiero saber si hay servicio en " + d.n) }, "Consultar"));
