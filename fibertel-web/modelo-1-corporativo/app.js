@@ -226,7 +226,6 @@ function Hero() {
           h("a", { className: "btn cta", href: wa("Hola, quiero: " + s.a), tabIndex: k === i ? 0 : -1 }, s.a),
           h("a", { className: "btn line", href: "#servicios", tabIndex: k === i ? 0 : -1 }, "Ver servicios"))))),
     play && h("i", { className: "prog", key: i, style: { "--d": ms + "ms" } }),
-    h(HeroChips),
     h("button", { className: "arr l", onClick: () => go(i - 1), "aria-label": "Anterior" }, "‹"),
     h("button", { className: "arr r", onClick: () => go(i + 1), "aria-label": "Siguiente" }, "›"),
     h("a", { className: "cue", href: "#servicios" }, "0" + (i + 1) + " / 0" + n, h("b", { "aria-hidden": true }, "↓")),
