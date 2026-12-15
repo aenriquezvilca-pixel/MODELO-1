@@ -263,7 +263,24 @@ const SOL = {
     ["Seguridad", "Seguridad y gestión de flotas", "Soluciones para proteger y controlar tu operación."],
     ["Soporte", "Soporte técnico", "Técnicos en Arequipa para incidencias y mantenimiento."]] },
 };
+/* Soluciones (diseño 3): lista seleccionable a la izquierda y media grande con el detalle encima. */
 function Services() {
+  const [tab, setTab] = useState("Empresas"), [ix, setIx] = useState(0);
+  useEffect(() => { const f = (e) => { setTab(e.detail); setIx(0); }; addEventListener("tab", f); return () => removeEventListener("tab", f); }, []);
+  const s = SOL[tab], c = s.cards[ix], href = s.link || wa("Hola, quiero información sobre " + c[1]);
+  return h("section", { id: "servicios", className: "sol sx" }, h("div", { className: "wrap" },
+    h("div", { className: "sx-top" },
+      h("h2", { className: "sol-h" }, "Encuentra soluciones adecuadas para ti."),
+      h("div", { className: "sol-tabs", role: "tablist", "aria-label": "Tipo de cliente" }, Object.keys(SOL).map((k) => h("button", { key: k, role: "tab", "aria-selected": tab === k, onClick: () => { setTab(k); setIx(0); } }, k)))),
+    h("div", { className: "sx-body", key: tab },
+      h("div", { className: "sx-l" }, h("h3", null, s.t), h("p", { className: "lead" }, s.d),
+        h("ul", { className: "sx-list" }, s.cards.map(([g, t], k) => h("li", { key: t }, h("button", { type: "button", "aria-pressed": ix === k, onClick: () => setIx(k) }, h("i", null, "0" + (k + 1)), h("span", null, t), h("em", null, g)))))),
+      h("figure", { className: "sx-media" },
+        h("img", { src: `img/servicio-${s.img}.jpg`, alt: s.alt, loading: "lazy", onError: (e) => (e.target.style.display = "none") }),
+        h(Vid, { src: `videos/solucion-${tab.toLowerCase()}.mp4` }),
+        h("figcaption", { key: ix }, h("span", { className: "tg" }, c[0]), h("h4", null, c[1]), h("p", null, c[2]), h("a", { className: "btn cta", href }, s.more + " →"))))));
+}
+function ServicesV2() {
   const [tab, setTab] = useState("Empresas");
   useEffect(() => { const f = (e) => setTab(e.detail); addEventListener("tab", f); return () => removeEventListener("tab", f); }, []);
   const s = SOL[tab];
