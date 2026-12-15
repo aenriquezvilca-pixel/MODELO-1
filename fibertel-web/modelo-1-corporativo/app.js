@@ -317,7 +317,7 @@ function Coverage() {
       h("input", { id: "cq", type: "search", value: q, autoComplete: "off", placeholder: "Ej. Cayma, Yura, Ilo…", onChange: (e) => setQ(e.target.value) }),
       on && h("p", { className: "cm", role: "status" }, found.length ? found.map((d) => d.n + " " + d.p + "%").join(" · ") : ["No encontramos esa zona en nuestra lista. ", h("a", { key: "a", href: wa("Hola, quiero saber si hay servicio en: " + q) }, "Consúltanos por WhatsApp")])),
     h("div", { className: "zcols" }, h("div", null, h("h3", { className: "zt" }, "Ya conectados en Arequipa"), h("div", { className: "zl" }, DIST.map(card))),
-    h("div", null, h("h3", { className: "zt" }, "En camino"), h("div", { className: "zl soon" }, IMPL.map(card))))));
+    h("div", null, h("h3", { className: "zt" }, "En camino"), h("div", { className: "zl soon" }, IMPL.map(card)))), h("a", { className: "zcta", href: wa("Hola, quiero consultar la cobertura en mi zona") }, "Consultar mi zona por WhatsApp")));
 }
 function CoverageV2() {
   const [ref, seen] = useInView(), [q, setQ] = useState(""), norm = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
