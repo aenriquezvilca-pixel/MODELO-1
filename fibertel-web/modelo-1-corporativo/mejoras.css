@@ -261,4 +261,13 @@ header .wrap{transition:height .3s}
 @media(max-width:980px){.sx-body{grid-template-columns:1fr}.sx-media{aspect-ratio:4/4.6}}
 @media(max-width:560px){.sx-list em{display:none}.sx-list button{grid-template-columns:36px 1fr}}
 .foot .logo .lgo{height:54px}
+/* ===== Menu siempre azul oscuro con boton amarillo (ya no cambia de color al bajar) ===== */
+.hd header{background:rgba(5,13,36,.92);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.1);box-shadow:0 14px 40px rgba(0,0,0,.4)}
+.hd .logo{color:#fff}
+.hd nav>a,.hd nav>.dd>a{color:#dbe6f1}
+.hd nav>a:not(.btn):hover,.hd nav>.dd>a:hover{color:var(--acc)}
+.hd nav>a:not(.btn)::after,.hd nav>.dd>a::after{background:var(--acc)}
+.hd nav a.btn{background:var(--acc);color:var(--ink);box-shadow:0 8px 22px rgba(255,183,3,.32)}
+.hd .burger{border-color:rgba(255,255,255,.4);color:#fff}
+@media(max-width:860px){.hd nav{background:#071a2b;border-bottom:1px solid rgba(255,255,255,.1)}}
 @media(max-width:520px){.lgo{height:38px}}
