@@ -270,4 +270,24 @@ header .wrap{transition:height .3s}
 .hd nav a.btn{background:var(--acc);color:var(--ink);box-shadow:0 8px 22px rgba(255,183,3,.32)}
 .hd .burger{border-color:rgba(255,255,255,.4);color:#fff}
 @media(max-width:860px){.hd nav{background:#071a2b;border-bottom:1px solid rgba(255,255,255,.1)}}
+
+/* ===== Beneficios (diseño claro): tarjetas crema con icono, número grande y botón + que despliega el texto ===== */
+.bf{background:#fff;color:var(--ink);padding:90px 0 96px}
+.bf-hd{display:flex;justify-content:space-between;align-items:flex-end;gap:18px 60px;flex-wrap:wrap;padding-bottom:30px;margin-bottom:34px;border-bottom:1px solid #e6ebf0}
+.bf-hd h2{margin:0;font:800 clamp(3rem,8vw,6rem)/.95 var(--fd);letter-spacing:-.04em;color:var(--ink)}
+.bf-hd p{margin:0;max-width:34ch;text-align:right;color:var(--mut);line-height:1.7}
+.bf-g{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.bf-c{position:relative;display:flex;flex-direction:column;min-height:330px;overflow:hidden;text-align:left;cursor:pointer;font:inherit;color:var(--ink);background:#f6f1e8;border:1px solid #0ea5e9;border-radius:26px;padding:26px 24px 24px;transition:transform .3s,box-shadow .3s,background .3s}
+.bf-c:hover{transform:translateY(-6px);box-shadow:0 22px 44px rgba(7,26,43,.14);background:#f9f5ed}
+.bf-n{position:absolute;top:-6px;right:-4px;font:800 clamp(4rem,7vw,6rem)/1 var(--fd);letter-spacing:-.06em;color:var(--ink);pointer-events:none}
+.bf-i{display:grid;place-items:center;width:50px;height:50px;margin-bottom:38px;border-radius:14px;background:#fff;box-shadow:0 6px 16px rgba(7,26,43,.08)}
+.bf-i svg{width:24px;height:24px;fill:none;stroke:#0ea5e9;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.bf-c h3{margin:0;max-width:11ch;font:800 1.55rem/1.15 var(--fd);letter-spacing:-.025em;color:var(--ink)}
+.bf-c p{margin:14px 0 0;max-height:0;opacity:0;overflow:hidden;color:#46586a;line-height:1.65;transition:max-height .45s,opacity .35s}
+.bf-c[aria-expanded=true] p{max-height:220px;opacity:1}
+.bf-p{margin-top:auto;align-self:flex-end;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:#fff;box-shadow:0 6px 14px rgba(7,26,43,.12);font:800 1.2rem var(--fd);transition:transform .3s,background .3s,color .3s}
+.bf-c[aria-expanded=true] .bf-p{transform:rotate(45deg);background:var(--ink);color:#fff}
+.bf-c:focus-visible{outline:3px solid #ffb703;outline-offset:3px}
+@media(max-width:980px){.bf-g{grid-template-columns:repeat(2,1fr)}.bf-hd p{text-align:left}}
+@media(max-width:560px){.bf{padding:64px 0 70px}.bf-g{grid-template-columns:1fr}.bf-c{min-height:260px}}
 @media(max-width:520px){.lgo{height:38px}}
