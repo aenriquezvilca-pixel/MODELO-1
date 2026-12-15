@@ -535,7 +535,7 @@ function Footer() {
 const QL = {
   Empresas: { img: "servicio-2", eb: "Fibertel Empresas", t: "Redes y enlaces que no se detienen", s: "Internet dedicado, redes entre sedes y soporte técnico en Arequipa.", n: "Nombre de la empresa o responsable", b: "Solicitar para mi empresa" },
   Hogar: { img: "servicio-6", eb: "Fibertel Hogar", t: "Internet estable para toda tu familia", s: "Instalamos en tu casa y te acompañamos con soporte local.", n: "Tu nombre completo", b: "Solicitar para mi hogar" },
-  Negocios: { img: "servicio-7", eb: "Fibertel Negocios", t: "Tu negocio siempre conectado", s: "Internet confiable para cobrar, vender y atender sin interrupciones.", n: "Nombre del negocio o responsable", b: "Solicitar para mi negocio" },
+  Negocios: { img: "slide-1", eb: "Fibertel Negocios", t: "Tu negocio siempre conectado", s: "Internet confiable para cobrar, vender y atender sin interrupciones.", n: "Nombre del negocio o responsable", b: "Solicitar para mi negocio" },
 };
 function QuickLead() {
   const [k, setK] = useState("Negocios"), [f, setF] = useState({ n: "", c: "", d: "", z: DIST[0].n });
