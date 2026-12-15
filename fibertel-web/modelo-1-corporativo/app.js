@@ -327,7 +327,7 @@ function Coverage() {
   const list = tab === "ok" ? DIST : IMPL;
   return h("section", { className: "white cx", id: "cobertura", ref }, h("div", { className: "wrap" },
     h("div", { className: "cx-top" },
-      h("div", null, h("span", { className: "kick" }, "Mapa de servicio"), h("h2", null, "Tu zona, cada vez más conectada"), h("p", { className: "lead" }, "Atendemos a nivel nacional desde Lima, Arequipa, Cusco, Puno y Moquegua.")),
+      h("div", { className: "cx-h" }, h("h2", null, "Tu zona, cada vez más conectada"), h("p", { className: "lead" }, "Atendemos a nivel nacional desde Lima, Arequipa, Cusco, Puno y Moquegua.")),
       h("div", { className: "cs cx-s" },
         h("label", { htmlFor: "cq" }, "Busca tu zona"),
         h("input", { id: "cq", type: "search", value: q, autoComplete: "off", placeholder: "Ej. Cayma, Yura, Ilo…", onChange: (e) => setQ(e.target.value) }),
