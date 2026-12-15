@@ -86,7 +86,7 @@ function Hero({ seg, auto, setAuto, stop }) {
     h("div", { className: "in", key: seg }, h("h1", null, s.t), h("p", { className: "d" }, s.d), h(Checker, { seg, stop, key: seg })),
     h("div", { className: "orb", "aria-hidden": true, key: "o" + seg },
       h("div", { className: "core" }, "Fibertel", h("br"), "Networks"),
-      h("div", { className: "ring" }, s.chips.map((c, k) => h("div", { className: "slot", key: c, style: { "--a": k * 120 + "deg" } }, h("span", { className: "chip" }, c))))), h("div", { className: "hctl" }, auto && h("i", { className: "hprog", key: seg }), h("button", { className: "hp", "aria-label": auto ? "Pausar rotación" : "Reanudar rotación", onClick: () => setAuto(!auto) }, auto ? "❚❚" : "▶")));
+      h("div", { className: "ring" }, s.chips.map((c, k) => h("div", { className: "slot", key: c, style: { "--a": k * 120 + "deg" } }, h("span", { className: "chip" }, c)))))), h("div", { className: "hctl" }, auto && h("i", { className: "hprog", key: seg }), h("button", { className: "hp", "aria-label": auto ? "Pausar rotación" : "Reanudar rotación", onClick: () => setAuto(!auto) }, auto ? "❚❚" : "▶")));
 }
 
 function Plans({ seg }) {

@@ -329,7 +329,7 @@ function Ventajas() {
       h("span", { className: "bf-n", "aria-hidden": true }, "0" + (k + 1)),
       h("span", { className: "bf-i", "aria-hidden": true }, h("svg", { viewBox: "0 0 24 24" }, h("path", { d: BICON[k][0] }), BICON[k].slice(1).map(([cx, cy, r], j) => h("circle", { key: j, cx, cy, r })))),
       h("h3", null, t), h("p", null, d),
-      h("span", { className: "bf-p", "aria-hidden": true }, "+")))));
+      h("span", { className: "bf-p", "aria-hidden": true }, "+"))))));
 }
 
 /* Cobertura: titular + buscador a la izquierda y tarjeta con dos listas a la derecha (datos reales del cliente) */
