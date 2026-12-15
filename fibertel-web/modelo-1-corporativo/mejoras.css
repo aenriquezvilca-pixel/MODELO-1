@@ -153,3 +153,9 @@
 .vid2.ok{opacity:1}
 .sol-photo{background:#0a1630}
 .sol-photo .vid2{z-index:1}
+
+/* ===== Logo oficial vectorizado: puntos y texto del mismo color ===== */
+.lgo{fill:currentColor;height:46px}
+.lgo .lgn{font:700 3.3px Arial,Helvetica,sans-serif;letter-spacing:.55px;fill:currentColor;opacity:1}
+.foot .logo .lgo{height:54px}
+@media(max-width:520px){.lgo{height:38px}}
