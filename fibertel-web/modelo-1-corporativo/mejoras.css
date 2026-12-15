@@ -189,7 +189,8 @@
 .lgo{fill:currentColor;height:46px}
 .lgo .lgn{font:700 3.3px Arial,Helvetica,sans-serif;letter-spacing:.55px;fill:currentColor;opacity:1}
 /* ===== Cobertura en estilo oscuro (como el formulario de Negocios): foto con velo, titular centrado, paneles de vidrio y amarillo ===== */
-section.cx{position:relative;padding:76px 0 80px;color:#fff;text-align:center;background:linear-gradient(rgba(5,13,36,.84),rgba(5,13,36,.93)),url(img/empresa-fondo.jpg) center/cover,#050d24}
+section.cx{position:relative;padding:76px 0 80px;color:#fff;text-align:center}
+section.cx.white,section.white.cx{background:linear-gradient(rgba(5,13,36,.84),rgba(5,13,36,.93)),url(img/empresa-fondo.jpg) center/cover,#050d24!important}
 section.cx::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 0%,rgba(0,169,185,.22),transparent 55%)}
 section.cx>.wrap{position:relative;z-index:1}
 .cx,.cx *{font-family:"Bricolage Grotesque",Outfit,system-ui,sans-serif}
@@ -215,7 +216,6 @@ section.cx>.wrap{position:relative;z-index:1}
 .cxrb{stroke:rgba(255,255,255,.16)}
 .cxc-ok{stroke:#2fd3e0}
 .cx-l li.hit{background:rgba(255,183,3,.16);box-shadow:0 0 0 2px #ffb703}
-.cx-card .btn{background:#ffb703;color:#0a1630;border-radius:12px;padding:15px 28px;font-weight:800;box-shadow:0 10px 30px rgba(255,183,3,.35);border:0}
-.cx-card .btn:hover{background:#ffc933;transform:translateY(-2px)}
+.cx-card .btn{display:none}
 .foot .logo .lgo{height:54px}
 @media(max-width:520px){.lgo{height:38px}}

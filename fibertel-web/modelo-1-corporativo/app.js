@@ -336,8 +336,7 @@ function Coverage() {
       h("div", { className: "cx-tabs", role: "tablist" }, [["ok", "Ya conectados en Arequipa", DIST.length], ["next", "En camino", IMPL.length]].map(([k, t, n]) => h("button", { key: k, type: "button", role: "tab", "aria-selected": tab === k, onClick: () => setTab(k) }, t, h("em", null, n)))),
       h("ul", { className: "cx-l", key: tab }, list.map((d) => h("li", { key: d.id, className: hit(d.n) ? "hit" : "" },
         h("div", { className: "cx-rw" }, h(CxRing, { p: d.p, go: seen, c: tab }), h("b", null, h(Count, { to: d.p, go: seen, suffix: "%" }))),
-        h("span", null, d.n)))),
-      h("a", { className: "btn", href: wa("Hola, quiero consultar si hay servicio en mi zona") }, "Consultar mi zona por WhatsApp"))));
+        h("span", null, d.n)))))));
 }
 function CoverageV2() {
   const [ref, seen] = useInView(), [q, setQ] = useState(""), norm = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
