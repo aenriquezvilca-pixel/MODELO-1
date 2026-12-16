@@ -358,3 +358,9 @@ header .wrap{transition:height .3s}
 /* portada: fondo azul oscuro liso mientras carga el video, sin imagenes ni ilustraciones */
 .sl{background:linear-gradient(135deg,var(--c1),var(--c2))}
 .vid{transition:opacity .9s ease}
+
+/* ===== Menu al bajar: azul marino oscuro con boton amarillo ===== */
+.hd.solid header{background:#060d25;border-bottom:1px solid rgba(255,255,255,.08);box-shadow:0 12px 32px rgba(0,0,0,.4)}
+.hd.solid nav>a:not(.btn):hover,.hd.solid nav>.dd>a:hover{color:#ffb703}
+.hd.solid nav>a:not(.btn)::after,.hd.solid nav>.dd>a::after{background:#ffb703}
+@media(max-width:860px){.hd.solid nav{background:#060d25;border-bottom:1px solid rgba(255,255,255,.1)}}
