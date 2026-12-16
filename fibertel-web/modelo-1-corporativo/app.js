@@ -245,17 +245,17 @@ function Vid({ src }) {
 
 /* Soluciones: modelo con titular grande, pestañas, 4 tarjetas y foto. Textos de Empresas tomados de la web actual; Hogar y Negocios, CONFIRMAR con el cliente. */
 const SOL = {
-  Empresas: { img: 1, alt: "Infraestructura de red para empresas", t: "Infraestructura de red para empresas que no pueden detenerse.", d: "Conectividad dedicada, interconexión de sedes y soluciones a medida para escalar tu operación con confianza.", more: "Ver más", link: "#/servicios/internet-empresarial", cards: [
+  Empresas: { img: 1, imgs: ["servicio-3", "servicio-2", "slide-4", "servicio-1"], alt: "Infraestructura de red para empresas", t: "Infraestructura de red para empresas que no pueden detenerse.", d: "Conectividad dedicada, interconexión de sedes y soluciones a medida para escalar tu operación con confianza.", more: "Ver más", link: "#/servicios/internet-empresarial", cards: [
     ["Conectividad", "Banda ancha para empresas", "Planes simétricos de alta capacidad con SLA garantizado para mantener tus operaciones activas las 24 horas."],
     ["Infraestructura", "Interconexión de sedes", "Enlaza tus oficinas, almacenes y puntos operativos en una red privada segura, estable y de bajo retardo."],
     ["Campo y obra", "Internet para proyectos", "Conectividad temporal o permanente para obras, campamentos mineros y zonas sin cobertura convencional."],
     ["Fibra óptica", "Implementación GPON", "Despliega redes de fibra óptica pasiva en tus instalaciones para un ancho de banda ilimitado y escalable."]] },
-  Hogar: { img: 4, alt: "Internet de fibra óptica para el hogar", t: "Internet para tu casa, sin cortes.", d: "Fibra óptica o red inalámbrica según tu zona, con instalación y soporte técnico local en Arequipa.", more: "Consultar", cards: [
+  Hogar: { img: 4, imgs: ["slide-2", "servicio-5", "servicio-6", "servicio-4"], alt: "Internet de fibra óptica para el hogar", t: "Internet para tu casa, sin cortes.", d: "Fibra óptica o red inalámbrica según tu zona, con instalación y soporte técnico local en Arequipa.", more: "Consultar", cards: [
     ["Fibra óptica", "Fibra óptica para el hogar", "Velocidad para streaming, clases virtuales y trabajo remoto."],
     ["Inalámbrico", "Red inalámbrica", "Cobertura donde la fibra todavía no llega."],
     ["Entretenimiento", "Gaming y streaming", "Conexión estable para jugar y ver sin interrupciones."],
     ["Instalación", "Instalación a domicilio", "Visita técnica a tu casa y soporte local cuando lo necesites."]] },
-  Negocios: { img: 7, alt: "Internet para negocios y eventos", t: "Internet para tu negocio, tu tienda o tu evento.", d: "Conectividad rápida para vender, cobrar y transmitir sin interrupciones.", more: "Consultar", cards: [
+  Negocios: { img: 7, imgs: ["servicio-7", "slide-3", "servicio-9", "contacto"], alt: "Internet para negocios y eventos", t: "Internet para tu negocio, tu tienda o tu evento.", d: "Conectividad rápida para vender, cobrar y transmitir sin interrupciones.", more: "Consultar", cards: [
     ["Pymes", "Internet empresarial", "Plan para tiendas, estudios y pequeñas empresas."],
     ["Eventos", "Conectividad para eventos", "Internet temporal con instalación y retiro."],
     ["Seguridad", "Seguridad y gestión de flotas", "Soluciones para proteger y controlar tu operación."],
@@ -274,8 +274,7 @@ function Services() {
       h("div", { className: "sx-l" }, h("h3", null, s.t), h("p", { className: "lead" }, s.d),
         h("ul", { className: "sx-list" }, s.cards.map(([g, t], k) => h("li", { key: t }, h("button", { type: "button", "aria-pressed": ix === k, onClick: () => setIx(k) }, h("i", null, "0" + (k + 1)), h("span", null, t), h("em", null, g)))))),
       h("figure", { className: "sx-media" },
-        h("img", { src: `img/servicio-${s.img}.jpg`, alt: s.alt, loading: "lazy", onError: (e) => (e.target.style.display = "none") }),
-        h(Vid, { src: `videos/solucion-${tab.toLowerCase()}.mp4` }),
+        h("img", { key: ix, src: `img/${s.imgs[ix]}.jpg`, alt: c[1], onError: (e) => (e.target.style.display = "none") }),
         h("figcaption", { key: ix }, h("span", { className: "tg" }, c[0]), h("h4", null, c[1]), h("p", null, c[2]), h("a", { className: "btn cta", href }, s.more + " →"))))));
 }
 function ServicesV2() {

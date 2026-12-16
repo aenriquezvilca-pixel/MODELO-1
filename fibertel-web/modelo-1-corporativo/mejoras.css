@@ -252,7 +252,8 @@ header .wrap{transition:height .3s}
 .sx-list span{font:700 1.08rem/1.25 var(--fd)}
 .sx-list em{font:800 .66rem var(--fd);font-style:normal;letter-spacing:.1em;text-transform:uppercase;background:#000;color:#fff;border-radius:6px;padding:5px 9px}
 .sx-media{position:relative;margin:0;border-radius:28px;overflow:hidden;aspect-ratio:4/4.4;background:#0a1630;box-shadow:0 34px 70px rgba(0,0,0,.5)}
-.sx-media>img{width:100%;height:100%;object-fit:cover;display:block}
+.sx-media>img{width:100%;height:100%;object-fit:cover;display:block;animation:sxfade .7s ease both}
+@keyframes sxfade{from{opacity:0;transform:scale(1.05)}to{opacity:1;transform:scale(1)}}
 .sx-media figcaption{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:90px 28px 28px;background:linear-gradient(180deg,transparent,rgba(5,13,36,.94) 60%);animation:up .45s both}
 .sx-media .tg{background:#000;color:#fff;border-radius:6px;padding:5px 10px;font:800 .68rem var(--fd);letter-spacing:.1em;text-transform:uppercase}
 .sx-media h4{font:800 1.5rem/1.15 var(--fd);color:#fff;margin:12px 0 8px;letter-spacing:-.02em}
