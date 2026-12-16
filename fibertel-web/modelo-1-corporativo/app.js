@@ -597,7 +597,28 @@ function Contact() {
       h("button", { className: "btn cta full", type: "submit" }, "Enviar por WhatsApp"))));
 }
 
+/* Pie de página (diseño 2): azul muy oscuro con brillo a la izquierda, botones, 3 columnas y contacto con etiquetas. */
 function Footer() {
+  const nav = [["inicio", "Inicio"], ["servicios", "Servicios"], ["cobertura", "Cobertura"], ["casos", "Clientes"], ["contacto", "Contacto"]];
+  const serv = ["Internet dedicado", "Internet empresarial", "Seguridad", "Internet satelital", "Gestión de flotas"];
+  const soc = [["fb", "Facebook", SOCIAL[0][2]], ["ig", "Instagram", SOCIAL[1][2]], ["yt", "YouTube", SOCIAL[2][2]]];
+  return h("footer", { className: "ft", id: "contacto" }, h("div", { className: "wrap" },
+    h("div", { className: "ft-g" },
+      h("div", { className: "ft-b" },
+        h("a", { className: "logo", href: "#inicio", "aria-label": "Fibertel Networks, inicio" }, h(Logo)),
+        h("p", null, "Soluciones de conectividad para empresas, eventos y proyectos que necesitan estabilidad, velocidad y soporte técnico confiable."),
+        h("div", { className: "ft-btns" }, h("a", { className: "ft-w", href: wa("Hola, quiero información"), target: "_blank", rel: "noopener" }, "WhatsApp"), h("a", { className: "ft-c", href: "tel:+51982581941" }, "Contáctanos"))),
+      h("div", null, h("h4", null, "Navegación"), h("ul", null, nav.map(([id, n]) => h("li", { key: id }, h("a", { href: "#" + id }, n))))),
+      h("div", null, h("h4", null, "Servicios"), h("ul", null, serv.map((s) => h("li", { key: s }, h("a", { href: s === "Internet empresarial" ? "#/servicios/internet-empresarial" : "#servicios" }, s))))),
+      h("div", null, h("h4", null, "Contacto"),
+        h("dl", { className: "ft-d" },
+          h("dt", null, "Teléfonos"), h("dd", null, h("a", { href: "tel:+51982581941" }, "982 581 941"), " · ", h("a", { href: "tel:+51950311359" }, "950 311 359")),
+          h("dt", null, "Correo"), h("dd", null, h("a", { href: "mailto:info@fibertel.com.pe" }, "info@fibertel.com.pe")),
+          h("dt", null, "Ubicación"), h("dd", null, "Cayma, Arequipa, Perú")),
+        h("div", { className: "ft-s" }, soc.map(([i, n, u]) => h("a", { key: n, href: u, target: "_blank", rel: "noopener", "aria-label": n }, h(Ic, { n: i })))))),
+    h("div", { className: "ft-bot" }, h("p", null, "© " + new Date().getFullYear() + " Fibertel Networks S.A.C. Todos los derechos reservados."), h("p", null, "Propuesta de rediseño · Modelo 1"))));
+}
+function FooterV1() {
   return h("footer", { className: "foot", id: "contacto" }, h("div", { className: "wrap" },
     h("div", { className: "fg" },
       h("div", null, h("a", { className: "logo", href: "#inicio", "aria-label": "Fibertel Networks, inicio" }, h(Logo)), h("p", null, "Soluciones de conectividad para empresas, eventos y proyectos que necesitan estabilidad, velocidad y soporte técnico confiable.")),
