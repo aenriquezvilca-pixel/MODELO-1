@@ -319,8 +319,16 @@ const BICON = [
   ["M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6z M8.5 12l2.4 2.4 4.6-4.8"],
 ];
 /* Beneficios (diseño 2): título fijo a la izquierda y 4 filas con número, icono y texto siempre visibles. */
-/* Beneficios (diseño 5): panel oscuro con el título a la izquierda y 4 bloques 2x2 a la derecha, sin líneas decorativas. */
+/* Beneficios (diseño 6): 4 fotos reales con el texto encima, siempre visible. Sin iconos ni adornos. */
+const VIMG = ["servicio-4", "servicio-9", "servicio-6", "servicio-1"];
 function Ventajas() {
+  return h("section", { id: "beneficios", className: "bp" }, h("div", { className: "wrap" },
+    h("div", { className: "bp-hd" }, h("h2", null, "Beneficios"), h("p", null, "Soluciones diseñadas para adaptarse a cualquier escenario operativo con la mejor conectividad.")),
+    h("div", { className: "bp-g" }, VENT.map(([t, d], k) => h("article", { key: t },
+      h("img", { src: `img/${VIMG[k]}.jpg`, alt: "", loading: "lazy", onError: (e) => (e.target.style.display = "none") }),
+      h("div", { className: "bp-t" }, h("span", { "aria-hidden": true }, "0" + (k + 1)), h("h3", null, t), h("p", null, d)))))));
+}
+function VentajasV5() {
   return h("section", { id: "beneficios", className: "bq" }, h("div", { className: "wrap bq-g" },
     h("div", { className: "bq-l" }, h("h2", null, "Beneficios"), h("p", null, "Soluciones diseñadas para adaptarse a cualquier escenario operativo con la mejor conectividad.")),
     h("ul", { className: "bq-r" }, VENT.map(([t, d], k) => h("li", { key: t },
