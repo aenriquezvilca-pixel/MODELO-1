@@ -215,8 +215,6 @@ function Hero() {
   useEffect(() => { vr.current.forEach((v, k) => { if (!v) return; if (k === i && !reduce) { v.currentTime = 0; v.play().catch(() => {}); } else v.pause(); }); }, [i]);
   return h("section", { className: "hero", id: "inicio", "aria-roledescription": "carrusel", onMouseMove: mv },
     SLIDES.map((s, k) => h("div", { key: k, className: "sl s" + (k + 1) + (k === i ? " on" : "") + (ok[k] ? " hasph" : ""), "aria-hidden": k !== i, style: { "--c1": s.c1, "--c2": s.c2, "--hc": s.hc } },
-      h("div", { className: "pw" }, h("img", { src: `img/slide-${k + 1}.jpg`, alt: "", loading: k === 0 ? "eager" : "lazy", onLoad: () => setOk((o) => { const c = [...o]; c[k] = true; return c; }), onError: (e) => (e.target.style.display = "none") })),
-      (!ok[k] && !vk[k]) && h(Scene, { type: SCENES[k], on: k === i, C: s.hc }),
       h("video", { className: "vid", ref: (el) => (vr.current[k] = el), src: `videos/clip-${k + 1}.mp4`, muted: true, loop: true, playsInline: true, preload: k === 0 ? "auto" : "metadata", "aria-hidden": true,
         onLoadedData: (e) => { e.target.classList.add("ok"); setVk((o) => { const c = [...o]; c[k] = true; return c; }); }, onError: (e) => (e.target.style.display = "none") }),
             h("div", { className: "wrap txt" },
