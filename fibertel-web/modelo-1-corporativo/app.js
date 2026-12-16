@@ -562,7 +562,7 @@ function Casos() {
   const tr = useRef(null);
   const mv = (d) => tr.current.scrollBy({ left: d * 300, behavior: reduce ? "auto" : "smooth" });
   return h("section", { className: "white", id: "casos" }, h("div", { className: "wrap" },
-    h("div", { className: "head" }, h("div", null, h("span", { className: "kick" }, "Clientes"), h("h2", null, "Historias de éxito"), h("p", { className: "lead" }, "Clientes que ya trabajan con Fibertel.")),
+    h("div", { className: "head" }, h("div", null, h("h2", null, "Historias de éxito"), h("p", { className: "lead" }, "Clientes que ya trabajan con Fibertel.")),
       h("div", { className: "ctl" }, h("button", { onClick: () => mv(-1), "aria-label": "Anterior" }, "‹"), h("button", { onClick: () => mv(1), "aria-label": "Siguiente" }, "›"))),
     h("div", { className: "track", ref: tr, tabIndex: 0, "aria-label": "Historias de clientes" }, CASOS.map(([c, n, r, q], k) =>
       h("article", { className: "case", key: c },

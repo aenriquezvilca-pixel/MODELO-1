@@ -571,3 +571,24 @@ section#respaldo.rp{background:radial-gradient(ellipse at 85% 0%,rgba(0,169,185,
 #respaldo .rs-c:hover .rs-l{background:none!important;color:#ffd166!important;gap:15px}
 @media(max-width:1000px){#respaldo .rs{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:560px){#respaldo .rs{grid-template-columns:1fr}}
+
+/* ===== Pie de pagina: delgado, estrecho y de un solo color (#05080d, el mismo de la sección de arriba) ===== */
+.ft{background:#05080d!important;padding:34px 0 28px!important}
+.ft .wrap{max-width:1000px}
+.ft-g{gap:26px 32px!important;grid-template-columns:1.3fr .75fr .95fr 1.15fr!important}
+.ft-b .lgo{height:38px!important}
+.ft-b p{margin:12px 0 14px!important;font-size:.85rem!important;line-height:1.55!important;max-width:34ch}
+.ft-btns{gap:8px!important}
+.ft-btns a{padding:8px 14px!important;font-size:.64rem!important;border-radius:10px!important}
+.ft h4{margin:2px 0 12px!important;font-size:.7rem!important;letter-spacing:.28em!important}
+.ft ul{gap:8px!important}
+.ft ul a{font-size:.88rem!important}
+.ft-d dt{font-size:.78rem!important;margin:0 0 1px!important}
+.ft-d dd{font-size:.88rem!important;margin:0 0 8px!important}
+.ft-s{gap:8px!important;margin-top:4px!important}
+.ft-s a{width:34px!important;height:34px!important}
+.ft-s a .ic{width:15px!important;height:15px!important}
+.ft-bot{margin-top:22px!important;padding-top:14px!important;font-size:.8rem!important}
+@media(max-width:1200px){.ft{padding-bottom:84px!important}}
+@media(max-width:1000px){.ft-g{grid-template-columns:1fr 1fr!important}}
+@media(max-width:560px){.ft-g{grid-template-columns:1fr!important}}
