@@ -319,8 +319,15 @@ const BICON = [
   ["M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6z M8.5 12l2.4 2.4 4.6-4.8"],
 ];
 /* Beneficios (diseño 2): título fijo a la izquierda y 4 filas con número, icono y texto siempre visibles. */
-/* Beneficios (diseño 4): título centrado y 4 tarjetas blancas con icono redondo, letra más grande. */
+/* Beneficios (diseño 5): panel oscuro con el título a la izquierda y 4 bloques 2x2 a la derecha, sin líneas decorativas. */
 function Ventajas() {
+  return h("section", { id: "beneficios", className: "bq" }, h("div", { className: "wrap bq-g" },
+    h("div", { className: "bq-l" }, h("h2", null, "Beneficios"), h("p", null, "Soluciones diseñadas para adaptarse a cualquier escenario operativo con la mejor conectividad.")),
+    h("ul", { className: "bq-r" }, VENT.map(([t, d], k) => h("li", { key: t },
+      h("span", { className: "bq-i", "aria-hidden": true }, h("svg", { viewBox: "0 0 24 24" }, h("path", { d: BICON[k][0] }), BICON[k].slice(1).map(([cx, cy, r], j) => h("circle", { key: j, cx, cy, r })))),
+      h("div", null, h("span", { className: "bq-n", "aria-hidden": true }, "0" + (k + 1)), h("h3", null, t), h("p", null, d)))))));
+}
+function VentajasV4() {
   return h("section", { id: "beneficios", className: "bw" }, h("div", { className: "wrap" },
     h("div", { className: "bw-hd" }, h("h2", null, "Beneficios"), h("p", null, "Soluciones diseñadas para adaptarse a cualquier escenario operativo con la mejor conectividad.")),
     h("ul", { className: "bw-g" }, VENT.map(([t, d], k) => h("li", { key: t },
@@ -556,7 +563,7 @@ function Contact() {
 }
 
 function Footer() {
-  return h("footer", { className: "foot" }, h("div", { className: "wrap" },
+  return h("footer", { className: "foot", id: "contacto" }, h("div", { className: "wrap" },
     h("div", { className: "fg" },
       h("div", null, h("a", { className: "logo", href: "#inicio", "aria-label": "Fibertel Networks, inicio" }, h(Logo)), h("p", null, "Soluciones de conectividad para empresas, eventos y proyectos que necesitan estabilidad, velocidad y soporte técnico confiable.")),
       h("div", null, h("h4", null, "Navegación"), h("ul", null, [["inicio", "Inicio"], ["servicios", "Servicios"], ["cobertura", "Cobertura"], ["casos", "Clientes"], ["contacto", "Contacto"]].map(([id, n]) => h("li", { key: id }, h("a", { href: "#" + id }, n))))),
@@ -589,7 +596,7 @@ function QuickLead() {
 function App() {
   useFX();
   const r = useHash();
-  return h(React.Fragment, null, h(Header), h("main", null, r.startsWith("#/servicios/internet-empresarial") ? h(Empresarial) : r.startsWith("#/nosotros/equipo") ? h(Equipo) : r.startsWith("#/nosotros") ? h(Nosotros) : h(React.Fragment, null, h(Hero), h(QuickLead), h(Coverage), h(Services), h(Ventajas), h(About), h(Respaldo), h(Casos), h(Contact))), h(Footer),
+  return h(React.Fragment, null, h(Header), h("main", null, r.startsWith("#/servicios/internet-empresarial") ? h(Empresarial) : r.startsWith("#/nosotros/equipo") ? h(Equipo) : r.startsWith("#/nosotros") ? h(Nosotros) : h(React.Fragment, null, h(Hero), h(QuickLead), h(Coverage), h(Services), h(Ventajas), h(About), h(Respaldo), h(Casos)), h(Footer),
     h("div", { className: "fab" },
       h("a", { className: "c", href: "tel:+51982581941" }, "☎ ", h("span", null, h("small", null, "Llámanos al"), "982 581 941")),
       h("a", { className: "w", href: wa("Hola, quiero información de ventas") }, "✆ ", h("span", null, h("small", null, "WhatsApp"), "Ventas"))));

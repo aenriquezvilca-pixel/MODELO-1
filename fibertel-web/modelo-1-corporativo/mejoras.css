@@ -424,6 +424,23 @@ header .wrap{transition:height .3s}
 @media(max-width:1100px){.bw-g{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:560px){.bw{padding:46px 0 52px}.bw-g{grid-template-columns:1fr}}
 
+/* ===== Beneficios (diseño 5): panel oscuro + 4 bloques 2x2, sin lineas decorativas ===== */
+.bq{background:#fff;padding:68px 0}
+.bq-g{display:grid;grid-template-columns:.8fr 1.5fr;gap:24px;align-items:stretch}
+.bq-l{background:linear-gradient(160deg,#071a2b 0%,#0c3b5e 100%);border-radius:28px;padding:42px 36px;display:flex;flex-direction:column;justify-content:center}
+.bq-l h2{font:800 clamp(2.3rem,4vw,3.3rem)/1.05 var(--fd);letter-spacing:-.03em;color:#fff;margin:0 0 16px}
+.bq-l p{color:#cfe0ea;font-size:1.12rem;line-height:1.65;margin:0}
+.bq-r{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.bq-r li{display:flex;gap:18px;align-items:flex-start;background:#f3f8fb;border-radius:22px;padding:28px 26px;transition:background .3s,box-shadow .3s,transform .3s}
+.bq-r li:hover{background:#fff;box-shadow:0 16px 38px rgba(7,26,43,.12);transform:translateY(-4px)}
+.bq-i{flex:none;display:grid;place-items:center;width:56px;height:56px;border-radius:16px;background:var(--ink)}
+.bq-i svg{width:27px;height:27px;fill:none;stroke:#5fe0ee;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.bq-n{display:block;font:800 1rem var(--fd);color:var(--teal);letter-spacing:.08em;margin-bottom:5px}
+.bq-r h3{font:700 1.28rem/1.25 var(--fd);color:var(--ink);margin:0 0 8px}
+.bq-r p{margin:0;color:#3d5265;font-size:1.03rem;line-height:1.6}
+@media(max-width:1000px){.bq-g{grid-template-columns:1fr}.bq-l{padding:34px 28px}}
+@media(max-width:640px){.bq{padding:48px 0}.bq-r{grid-template-columns:1fr}}
+
 /* ===== Arriba del todo: barra y menu forman una sola zona transparente sobre el video, sin linea que los separe ===== */
 .hd .top{background:none!important;border:0!important;box-shadow:none!important}
 .hd:not(.solid) header{background:none!important;border:0!important;box-shadow:none!important}
