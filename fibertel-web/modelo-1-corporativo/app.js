@@ -274,8 +274,8 @@ function Services() {
       h("div", { className: "sx-l" }, h("h3", null, s.t), h("p", { className: "lead" }, s.d),
         h("ul", { className: "sx-list" }, s.cards.map(([g, t], k) => h("li", { key: t }, h("button", { type: "button", "aria-pressed": ix === k, onClick: () => setIx(k) }, h("i", null, "0" + (k + 1)), h("span", null, t), h("em", null, g)))))),
       h("figure", { className: "sx-media" },
-        h("img", { key: ix, src: `img/${s.imgs[ix]}.jpg`, alt: c[1], onError: (e) => (e.target.style.display = "none") }),
-        h("figcaption", { key: ix }, h("span", { className: "tg" }, c[0]), h("h4", null, c[1]), h("p", null, c[2]), h("a", { className: "btn cta", href }, s.more + " →"))))));
+        h("img", { key: "i" + tab + ix, src: `img/${s.imgs[ix]}.jpg`, alt: c[1], onError: (e) => (e.target.style.display = "none") }),
+        h("figcaption", { key: "c" + tab + ix }, h("span", { className: "tg" }, c[0]), h("h4", null, c[1]), h("p", null, c[2]), h("a", { className: "btn cta", href }, s.more + " →"))))));
 }
 function ServicesV2() {
   const [tab, setTab] = useState("Empresas");
