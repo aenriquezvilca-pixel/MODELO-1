@@ -520,16 +520,17 @@ function Mountains() {
 
 /* Te respaldamos: 4 tarjetas con foto, texto sobre la imagen y enlace */
 function Respaldo2() {
-  const ic = (ds) => h("svg", { viewBox: "0 0 24 24", "aria-hidden": true }, ds.map((d, i) => h("path", { key: i, d })));
-  const ph = (img) => h("img", { src: `img/${img}.jpg`, alt: "", loading: "lazy", onError: (e) => (e.target.style.display = "none") });
-  const lk = (txt, href) => h("a", { className: "bn-a", href, ...(href.startsWith("http") ? { target: "_blank", rel: "noopener" } : {}) }, txt, " →");
+  const C = [
+    ["slide-2", "Internet para tu casa", "Estudia, trabaja y disfruta sin cortes.", "Ver hogar", "#contacto"],
+    ["slide-1", "Enlaces para tu empresa", "Conexión estable para sedes y oficinas.", "Ver empresas", "#/servicios/internet-empresarial"],
+    ["caso-4", "Internet para eventos", "Conectividad temporal para ferias y transmisiones.", "Cotizar evento", wa("Hola, quiero cotizar internet para un evento")],
+    ["slide-4", "Soporte técnico local", "Técnicos en Arequipa y atención por WhatsApp.", "Contactar", wa("Hola, necesito soporte técnico")],
+  ];
   return h("section", { id: "respaldo", className: "rp" }, h("div", { className: "wrap" },
     h("div", { className: "rp-hd" }, h("h2", null, "Te respaldamos"), h("p", null, "Equipo técnico en Arequipa, de la instalación al soporte.")),
-    h("div", { className: "bn" },
-      h("article", { className: "bn-c bn-ph bn-a1" }, ph("slide-2"), h("div", { className: "bn-b" }, h("span", { className: "bn-t" }, "Hogar"), h("h3", null, "Internet para tu casa"), h("p", null, "Estudia, trabaja y disfruta sin cortes, con instalación y soporte de técnicos locales."), lk("Ver hogar", "#contacto"))),
-      h("article", { className: "bn-c" }, h("span", { className: "bn-i" }, ic(["M4 21V5l8-2v18", "M12 9h8v12", "M8 8h.01M8 12h.01M8 16h.01", "M16 13h.01M16 17h.01"])), h("h3", null, "Enlaces para tu empresa"), h("p", null, "Conexión estable para sedes y oficinas."), lk("Ver empresas", "#/servicios/internet-empresarial")),
-      h("article", { className: "bn-c bn-dk" }, h("span", { className: "bn-i" }, ic(["M4 14v-2a8 8 0 0 1 16 0v2", "M4 14h3v5H5a1 1 0 0 1-1-1z", "M20 14h-3v5h2a1 1 0 0 0 1-1z", "M17 19c0 1.6-2 2-5 2"])), h("h3", null, "Soporte técnico local"), h("p", null, "Técnicos en Arequipa y atención por WhatsApp."), lk("Contactar", wa("Hola, necesito soporte técnico"))),
-      h("article", { className: "bn-c bn-ph bn-d" }, ph("caso-4"), h("div", { className: "bn-b" }, h("span", { className: "bn-t" }, "Eventos"), h("h3", null, "Internet para eventos"), h("p", null, "Conectividad temporal para ferias, conferencias y transmisiones."), lk("Cotizar evento", wa("Hola, quiero cotizar internet para un evento")))))));
+    h("div", { className: "rs" }, C.map(([img, t, d, btn, href]) => h("a", { key: t, className: "rs-c", href, ...(href.startsWith("http") ? { target: "_blank", rel: "noopener" } : {}) },
+      h("figure", { className: "rs-f" }, h("img", { src: `img/${img}.jpg`, alt: "", loading: "lazy", onError: (e) => (e.target.style.display = "none") })),
+      h("h3", null, t), h("p", null, d), h("span", { className: "rs-l" }, btn, " →"))))));
 }
 function About() {
   const [ref, seen] = useInView();
