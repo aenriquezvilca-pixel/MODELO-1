@@ -319,7 +319,25 @@ const BICON = [
   ["M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6z M8.5 12l2.4 2.4 4.6-4.8"],
 ];
 /* Beneficios (diseño 2): título fijo a la izquierda y 4 filas con número, icono y texto siempre visibles. */
+/* Beneficios (diseño 4): título centrado y 4 tarjetas blancas con icono redondo, letra más grande. */
 function Ventajas() {
+  return h("section", { id: "beneficios", className: "bw" }, h("div", { className: "wrap" },
+    h("div", { className: "bw-hd" }, h("h2", null, "Beneficios"), h("p", null, "Soluciones diseñadas para adaptarse a cualquier escenario operativo con la mejor conectividad.")),
+    h("ul", { className: "bw-g" }, VENT.map(([t, d], k) => h("li", { key: t },
+      h("span", { className: "bw-n", "aria-hidden": true }, "0" + (k + 1)),
+      h("span", { className: "bw-i", "aria-hidden": true }, h("svg", { viewBox: "0 0 24 24" }, h("path", { d: BICON[k][0] }), BICON[k].slice(1).map(([cx, cy, r], j) => h("circle", { key: j, cx, cy, r })))),
+      h("h3", null, t), h("p", null, d))))));
+}
+function VentajasV3() {
+  return h("section", { id: "beneficios", className: "bz" }, h("div", { className: "wrap" },
+    h("div", { className: "bz-hd" }, h("h2", null, "Beneficios"), h("p", null, "Soluciones diseñadas para adaptarse a cualquier escenario operativo con la mejor conectividad.")),
+    h("ul", { className: "bz-g" }, VENT.map(([t, d], k) => h("li", { key: t },
+      h("div", { className: "bz-top" },
+        h("span", { className: "bz-i", "aria-hidden": true }, h("svg", { viewBox: "0 0 24 24" }, h("path", { d: BICON[k][0] }), BICON[k].slice(1).map(([cx, cy, r], j) => h("circle", { key: j, cx, cy, r })))),
+        h("span", { className: "bz-n", "aria-hidden": true }, "0" + (k + 1))),
+      h("h3", null, t), h("p", null, d))))));
+}
+function VentajasV2() {
   return h("section", { id: "beneficios", className: "bx" }, h("div", { className: "wrap bx-g" },
     h("div", { className: "bx-l" }, h("h2", null, "Beneficios"), h("p", null, "Soluciones diseñadas para adaptarse a cualquier escenario operativo con la mejor conectividad.")),
     h("ol", { className: "bx-list" }, VENT.map(([t, d], k) => h("li", { key: t },
