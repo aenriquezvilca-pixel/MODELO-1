@@ -318,7 +318,16 @@ const BICON = [
   ["M2 8.8a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0", [12, 19.5, 0.6]],
   ["M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6z M8.5 12l2.4 2.4 4.6-4.8"],
 ];
+/* Beneficios (diseño 2): título fijo a la izquierda y 4 filas con número, icono y texto siempre visibles. */
 function Ventajas() {
+  return h("section", { id: "beneficios", className: "bx" }, h("div", { className: "wrap bx-g" },
+    h("div", { className: "bx-l" }, h("h2", null, "Beneficios"), h("p", null, "Soluciones diseñadas para adaptarse a cualquier escenario operativo con la mejor conectividad.")),
+    h("ol", { className: "bx-list" }, VENT.map(([t, d], k) => h("li", { key: t },
+      h("span", { className: "bx-n", "aria-hidden": true }, "0" + (k + 1)),
+      h("span", { className: "bx-i", "aria-hidden": true }, h("svg", { viewBox: "0 0 24 24" }, h("path", { d: BICON[k][0] }), BICON[k].slice(1).map(([cx, cy, r], j) => h("circle", { key: j, cx, cy, r })))),
+      h("div", null, h("h3", null, t), h("p", null, d)))))));
+}
+function VentajasV1() {
   const [open, setOpen] = useState(-1);
   return h("section", { id: "beneficios", className: "bf" }, h("div", { className: "wrap" },
     h("div", { className: "bf-hd" }, h("h2", null, "Beneficios"), h("p", null, "Soluciones diseñadas para adaptarse a cualquier escenario operativo con la mejor conectividad.")),
