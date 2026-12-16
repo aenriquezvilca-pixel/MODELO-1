@@ -367,3 +367,10 @@ header .wrap{transition:height .3s}
 
 /* ===== Barra superior: Empresas/Hogar/Negocios pegados a la izquierda y contacto/redes a la derecha ===== */
 .hd .top .wrap{max-width:none;width:100%;margin:0;padding-inline:clamp(18px,4vw,72px);display:flex;justify-content:space-between;align-items:center}
+
+/* ===== Arriba del todo: barra y menu forman una sola zona transparente sobre el video, sin linea que los separe ===== */
+.hd .top{background:none!important;border:0!important;box-shadow:none!important}
+.hd:not(.solid) header{background:none!important;border:0!important;box-shadow:none!important}
+.hd:not(.solid)::before{content:"";position:absolute;left:0;right:0;top:0;height:150px;background:linear-gradient(180deg,rgba(3,10,18,.62),rgba(3,10,18,0));pointer-events:none;z-index:-1}
+.hd:not(.solid) .tl,.hd:not(.solid) .tseg button{color:#fff}
+.hd:not(.solid) .top a,.hd:not(.solid) .top button,.hd:not(.solid) header .logo,.hd:not(.solid) nav>a,.hd:not(.solid) nav>.dd>a{text-shadow:0 1px 12px rgba(0,0,0,.55)}
