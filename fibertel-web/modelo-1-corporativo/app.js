@@ -521,15 +521,15 @@ function Mountains() {
 /* Te respaldamos: 4 tarjetas con foto, texto sobre la imagen y enlace */
 function Respaldo2() {
   const C = [
-    ["slide-2", "Internet para tu casa", "Estudia, trabaja y disfruta sin cortes.", "Ver hogar", "#contacto"],
-    ["slide-1", "Enlaces para tu empresa", "Conexión estable para sedes y oficinas.", "Ver empresas", "#/servicios/internet-empresarial"],
-    ["caso-4", "Internet para eventos", "Conectividad temporal para ferias y transmisiones.", "Cotizar evento", wa("Hola, quiero cotizar internet para un evento")],
-    ["slide-4", "Soporte técnico local", "Técnicos en Arequipa y atención por WhatsApp.", "Contactar", wa("Hola, necesito soporte técnico")],
+    ["M3 11l9-8 9 8M5 10v10h14V10M10 20v-6h4v6", "Internet para tu casa", "Estudia, trabaja y disfruta sin cortes.", "Ver hogar", "#contacto"],
+    ["M4 21V5l8-2v18M12 9h8v12M8 8h.01M8 12h.01M8 16h.01M16 13h.01M16 17h.01", "Enlaces para tu empresa", "Conexión estable para sedes y oficinas.", "Ver empresas", "#/servicios/internet-empresarial"],
+    ["M4 6h16v14H4zM4 10h16M8 3v4M16 3v4", "Internet para eventos", "Conectividad temporal para ferias y transmisiones.", "Cotizar evento", wa("Hola, quiero cotizar internet para un evento")],
+    ["M4 14v-2a8 8 0 0 1 16 0v2M4 14h3v5H5a1 1 0 0 1-1-1zM20 14h-3v5h2a1 1 0 0 0 1-1zM17 19c0 1.6-2 2-5 2", "Soporte técnico local", "Técnicos en Arequipa y atención por WhatsApp.", "Contactar", wa("Hola, necesito soporte técnico")],
   ];
   return h("section", { id: "respaldo", className: "rp" }, h("div", { className: "wrap" },
-    h("div", { className: "rp-hd" }, h("h2", null, "Te respaldamos"), h("p", null, "Equipo técnico en Arequipa, de la instalación al soporte.")),
-    h("div", { className: "rs" }, C.map(([img, t, d, btn, href]) => h("a", { key: t, className: "rs-c", href, ...(href.startsWith("http") ? { target: "_blank", rel: "noopener" } : {}) },
-      h("figure", { className: "rs-f" }, h("img", { src: `img/${img}.jpg`, alt: "", loading: "lazy", onError: (e) => (e.target.style.display = "none") })),
+    h("div", { className: "rp-hd" }, h("h2", null, "Te respaldamos")),
+    h("div", { className: "rs" }, C.map(([ico, t, d, btn, href]) => h("a", { key: t, className: "rs-c", href, ...(href.startsWith("http") ? { target: "_blank", rel: "noopener" } : {}) },
+      h("span", { className: "rs-f", "aria-hidden": true }, h("svg", { viewBox: "0 0 24 24" }, h("path", { d: ico }))),
       h("h3", null, t), h("p", null, d), h("span", { className: "rs-l" }, btn, " →"))))));
 }
 function About() {
@@ -631,7 +631,7 @@ function QuickLead() {
 function App() {
   useFX();
   const r = useHash();
-  return h(React.Fragment, null, h(Header), h("main", null, r.startsWith("#/servicios/internet-empresarial") ? h(Empresarial) : r.startsWith("#/nosotros/equipo") ? h(Equipo) : r.startsWith("#/nosotros") ? h(Nosotros) : h(React.Fragment, null, h(Hero), h(QuickLead), h(Coverage), h(Services), h(Ventajas), h(Respaldo2), h(About), h(Casos))), h(Footer),
+  return h(React.Fragment, null, h(Header), h("main", null, r.startsWith("#/servicios/internet-empresarial") ? h(Empresarial) : r.startsWith("#/nosotros/equipo") ? h(Equipo) : r.startsWith("#/nosotros") ? h(Nosotros) : h(React.Fragment, null, h(Hero), h(QuickLead), h(Coverage), h(Services), h(Ventajas), h(Respaldo2), h(Casos))), h(Footer),
     h("div", { className: "fab" },
       h("a", { className: "c", href: "tel:+51982581941" }, "☎ ", h("span", null, h("small", null, "Llámanos al"), "982 581 941")),
       h("a", { className: "w", href: wa("Hola, quiero información de ventas") }, "✆ ", h("span", null, h("small", null, "WhatsApp"), "Ventas"))));

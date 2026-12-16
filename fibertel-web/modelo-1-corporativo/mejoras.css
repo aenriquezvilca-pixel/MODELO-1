@@ -351,23 +351,23 @@ header .wrap{transition:height .3s}
 .ab-ph:hover img{transform:scale(1.07);filter:saturate(1.25) brightness(1.08)}
 
 /* ===== Te respaldamos: tarjetas altas con foto, texto encima y zoom al pasar el mouse ===== */
-.rp{padding:64px 0;background:linear-gradient(180deg,#eef7ff,#fff)}
-.rp-hd{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:6px 24px;margin-bottom:26px}
-.rp-hd h2{margin:0;font-size:clamp(1.8rem,3.4vw,2.4rem);color:var(--ink)}
-.rp-hd p{margin:0;color:var(--mut)}
-.rs{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.rs-c{display:flex;flex-direction:column;padding:20px;border-radius:20px;background:#fff;border:1px solid #dbe8f3;text-decoration:none;box-shadow:0 8px 22px rgba(7,26,43,.06);transition:transform .3s,box-shadow .3s,border-color .3s}
-.rs-c:hover{transform:translateY(-5px);border-color:#0ea5e9;box-shadow:0 18px 38px rgba(7,26,43,.14)}
-.rs-f{width:64px;height:64px;margin:0 0 14px;overflow:hidden;border-radius:50%;background:linear-gradient(135deg,#0a2740,#1f6feb);box-shadow:0 0 0 3px #fff,0 0 0 5px #bfe3fb}
-.rs-f img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s,filter .4s}
-.rs-c:hover .rs-f img{transform:scale(1.18);filter:saturate(1.3) brightness(1.08)}
-.rs-c h3{margin:0 0 6px;font-size:1.08rem;color:var(--ink)}
-.rs-c p{margin:0;font-size:.92rem;line-height:1.5;color:#46586a}
-.rs-l{margin-top:auto;padding-top:12px;font-size:.9rem;font-weight:800;color:#0b6bb3;transition:transform .25s}
+.rp{padding:84px 0;background:linear-gradient(135deg,#0b5fc0,#1496e6)}
+.rp-hd{margin-bottom:36px;text-align:center}
+.rp-hd h2{margin:0;font-size:clamp(2.2rem,4.4vw,3.2rem);color:#fff}
+.rs{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.rs-c{display:flex;flex-direction:column;min-height:250px;padding:30px 26px 26px;border-radius:22px;background:#fff;text-decoration:none;box-shadow:0 14px 34px rgba(3,30,70,.22);transition:transform .3s,box-shadow .3s}
+.rs-c:hover{transform:translateY(-6px);box-shadow:0 26px 52px rgba(3,30,70,.34)}
+.rs-f{display:grid;place-items:center;width:58px;height:58px;margin-bottom:18px;border-radius:50%;background:#e8f4ff;transition:background .3s}
+.rs-f svg{width:27px;height:27px;fill:none;stroke:#0b5fc0;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:stroke .3s}
+.rs-c:hover .rs-f{background:var(--acc)}
+.rs-c:hover .rs-f svg{stroke:var(--ink)}
+.rs-c h3{margin:0 0 8px;font-size:1.25rem;color:var(--ink)}
+.rs-c p{margin:0;font-size:1rem;line-height:1.55;color:#46586a}
+.rs-l{margin-top:auto;padding-top:16px;font-size:1rem;font-weight:800;color:#0b5fc0;transition:transform .25s}
 .rs-c:hover .rs-l{transform:translateX(5px)}
 .rs-c:focus-visible{outline:3px solid #ffb703;outline-offset:3px}
 @media(max-width:900px){.rs{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:560px){.rp{padding:48px 0}.rs{grid-template-columns:1fr}}
+@media(max-width:560px){.rp{padding:56px 0}.rs{grid-template-columns:1fr}.rs-c{min-height:0}}
 @media(max-width:900px){.ab{padding:72px 0}.ab-g{grid-template-columns:1fr;gap:40px}.ab-ph{aspect-ratio:16/10}.ab-s{grid-template-columns:1fr;gap:0}.ab-s>div{padding:18px 0;margin:0;border-right:0;border-bottom:1px solid rgba(255,255,255,.16)}.ab-s>div:last-child{border-bottom:0}}
 @media(max-width:520px){.lgo{height:38px}}
 
@@ -502,3 +502,15 @@ header .wrap{transition:height .3s}
 .hd:not(.solid)::before{content:"";position:absolute;left:0;right:0;top:0;height:150px;background:linear-gradient(180deg,rgba(3,10,18,.62),rgba(3,10,18,0));pointer-events:none;z-index:-1}
 .hd:not(.solid) .tl,.hd:not(.solid) .tseg button{color:#fff}
 .hd:not(.solid) .top a,.hd:not(.solid) .top button,.hd:not(.solid) header .logo,.hd:not(.solid) nav>a,.hd:not(.solid) nav>.dd>a{text-shadow:0 1px 12px rgba(0,0,0,.55)}
+
+/* ===== Te respaldamos: fondo azul, sin el texto de la derecha y todo mas grande ===== */
+section#respaldo.rp{background:linear-gradient(135deg,#0a4fb8 0%,#0e86d4 55%,#0ea5e9 100%)!important;padding:80px 0 88px}
+#respaldo .rp-hd{margin-bottom:38px}
+#respaldo .rp-hd p{display:none!important}
+#respaldo .rp-hd h2{color:#fff!important;font-size:clamp(2.4rem,4.6vw,3.5rem)}
+#respaldo .rs{gap:22px}
+#respaldo .rs-c{padding:36px 28px 32px;border-radius:26px;box-shadow:0 22px 46px rgba(3,30,80,.3)}
+#respaldo .rs-f{width:108px;height:108px}
+#respaldo .rs-c h3{font-size:1.5rem;line-height:1.2}
+#respaldo .rs-c p{font-size:1.12rem;line-height:1.55}
+#respaldo .rs-l{font-size:1.1rem}
