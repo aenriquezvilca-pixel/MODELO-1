@@ -526,12 +526,14 @@ function Respaldo2() {
     ["Eventos", "Internet para eventos", "Conectividad temporal para ferias y transmisiones.", "caso-4", "Cotizar evento", wa("Hola, quiero cotizar internet para un evento")],
     ["Soporte", "Soporte técnico local", "Técnicos en Arequipa y atención por WhatsApp.", "slide-4", "Contactar", wa("Hola, necesito soporte técnico")],
   ];
+  const [a, setA] = useState(0);
   return h("section", { id: "respaldo", className: "rp" }, h("div", { className: "wrap" },
     h("div", { className: "rp-hd" }, h("h2", null, "Te respaldamos"), h("p", null, "Equipo técnico en Arequipa, de la instalación al soporte.")),
-    h("div", { className: "rp-g" }, C.map(([tag, t, d, img, btn, href]) => h("a", { key: t, className: "rp-c", href, ...(href.startsWith("http") ? { target: "_blank", rel: "noopener" } : {}) },
-      h("img", { src: `img/${img}.jpg`, alt: "", loading: "lazy", onError: (e) => (e.target.style.display = "none") }),
-      h("span", { className: "rp-t" }, tag),
-      h("div", { className: "rp-b" }, h("h3", null, t), h("p", null, d), h("span", { className: "rp-btn" }, btn, " →")))))));
+    h("div", { className: "rp-s" },
+      h("div", { className: "rp-l" }, C.map(([tag, t, d, img, btn, href], k) => h("div", { key: t, className: "rp-i" + (a === k ? " on" : ""), tabIndex: 0, onMouseEnter: () => setA(k), onFocus: () => setA(k), onClick: () => setA(k) },
+        h("div", { className: "rp-h" }, h("small", null, "0" + (k + 1)), h("h3", null, t)),
+        h("div", { className: "rp-d" }, h("p", null, d), h("a", { className: "rp-a", href, tabIndex: a === k ? 0 : -1, ...(href.startsWith("http") ? { target: "_blank", rel: "noopener" } : {}) }, btn, " →"))))),
+      h("div", { className: "rp-v", "aria-hidden": true }, C.map(([tag, , , img], k) => h("img", { key: img, className: a === k ? "on" : "", src: `img/${img}.jpg`, alt: "", loading: "lazy", onError: (e) => (e.target.style.display = "none") })), h("span", { className: "rp-tg" }, C[a][0])))));
 }
 function About() {
   const [ref, seen] = useInView();
