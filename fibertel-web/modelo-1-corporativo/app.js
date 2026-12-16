@@ -23,9 +23,9 @@ const IMPL = [
    Opcional: img/slide-N.jpg como fondo. "hc" es el color de acento de cada escena (R,G,B). */
 const SLIDES = [
   { t: "Internet dedicado para ", hl: "empresas", d: "Conexión estable y soporte técnico local para sedes, oficinas y entidades del Estado.", a: "Solicitar cotización", c1: "#050d24", c2: "#1f6feb", hc: "90,170,255" },
-  { t: "Fibra óptica para tu ", hl: "hogar", d: "Streaming, teletrabajo y juegos en línea sin cortes, en Cayma, Cerro Colorado y alrededores.", a: "Consultar mi zona", c1: "#2a0f2e", c2: "#ff8a3d", hc: "255,170,90" },
-  { t: "Internet para ", hl: "eventos", d: "Conectividad temporal de alto rendimiento para eventos corporativos y transmisiones.", a: "Cotizar mi evento", c1: "#1a0836", c2: "#9b4dff", hc: "190,140,255" },
-  { t: "Enlaces de datos entre ", hl: "sedes", d: "Une tus oficinas con enlaces estables y monitoreados.", a: "Pedir un enlace", c1: "#031f24", c2: "#12c8a5", hc: "70,235,200" },
+  { t: "Fibra óptica para tu ", hl: "hogar", d: "Streaming, teletrabajo y juegos en línea sin cortes, en Cayma, Cerro Colorado y alrededores.", a: "Consultar mi zona", c1: "#061a3d", c2: "#1f6feb", hc: "120,190,255" },
+  { t: "Internet para ", hl: "eventos", d: "Conectividad temporal de alto rendimiento para eventos corporativos y transmisiones.", a: "Cotizar mi evento", c1: "#04163a", c2: "#2a7de1", hc: "140,205,255" },
+  { t: "Enlaces de datos entre ", hl: "sedes", d: "Une tus oficinas con enlaces estables y monitoreados.", a: "Pedir un enlace", c1: "#051b45", c2: "#1976d2", hc: "110,200,255" },
 ];
 const SERV = {
   Empresas: [["Internet dedicado", "Ancho de banda exclusivo para tu operación."], ["Enlaces de datos", "Conecta sedes con enlaces estables y seguros."], ["Soporte técnico", "Técnicos en Arequipa para incidencias y mantenimiento."]],
@@ -203,7 +203,7 @@ function Scene({ type, on, C }) {
 }
 
 function Hero() {
-  const [i, setI] = useState(0), [play, setPlay] = useState(!reduce), [ok, setOk] = useState([]), ms = 7000, n = SLIDES.length;
+  const [i, setI] = useState(0), [play, setPlay] = useState(!reduce), [ok, setOk] = useState([]), [vk, setVk] = useState([]), ms = 7000, n = SLIDES.length;
   const mv = (e) => { if (reduce) return; const r = e.currentTarget.getBoundingClientRect(); e.currentTarget.style.setProperty("--mx", ((e.clientX - r.left) / r.width - 0.5) * 2); e.currentTarget.style.setProperty("--my", ((e.clientY - r.top) / r.height - 0.5) * 2); };
   useEffect(() => {
     if (!play) return;
@@ -216,9 +216,9 @@ function Hero() {
   return h("section", { className: "hero", id: "inicio", "aria-roledescription": "carrusel", onMouseMove: mv },
     SLIDES.map((s, k) => h("div", { key: k, className: "sl s" + (k + 1) + (k === i ? " on" : "") + (ok[k] ? " hasph" : ""), "aria-hidden": k !== i, style: { "--c1": s.c1, "--c2": s.c2, "--hc": s.hc } },
       h("div", { className: "pw" }, h("img", { src: `img/slide-${k + 1}.jpg`, alt: "", loading: k === 0 ? "eager" : "lazy", onLoad: () => setOk((o) => { const c = [...o]; c[k] = true; return c; }), onError: (e) => (e.target.style.display = "none") })),
-      !ok[k] && h(Scene, { type: SCENES[k], on: k === i, C: s.hc }),
+      (!ok[k] && !vk[k]) && h(Scene, { type: SCENES[k], on: k === i, C: s.hc }),
       h("video", { className: "vid", ref: (el) => (vr.current[k] = el), src: `videos/clip-${k + 1}.mp4`, muted: true, loop: true, playsInline: true, preload: k === 0 ? "auto" : "metadata", "aria-hidden": true,
-        onLoadedData: (e) => e.target.classList.add("ok"), onError: (e) => (e.target.style.display = "none") }),
+        onLoadedData: (e) => { e.target.classList.add("ok"); setVk((o) => { const c = [...o]; c[k] = true; return c; }); }, onError: (e) => (e.target.style.display = "none") }),
             h("div", { className: "wrap txt" },
         h("span", { className: "eb" }, "Fibertel Networks · Arequipa"),
         h("h1", null, ...fxWords(s.t, 0, true), h("span", { className: "hl" }, ...fxWords(s.hl, s.t.trim().split(/\s+/).length, false))), h("p", { className: "d" }, s.d),
