@@ -504,26 +504,26 @@ header .wrap{transition:height .3s}
 .hd:not(.solid) .top a,.hd:not(.solid) .top button,.hd:not(.solid) header .logo,.hd:not(.solid) nav>a,.hd:not(.solid) nav>.dd>a{text-shadow:0 1px 12px rgba(0,0,0,.55)}
 
 /* ===== Te respaldamos: fondo azul, sin el texto de la derecha y todo mas grande ===== */
-section#respaldo.rp{background:radial-gradient(ellipse at 15% 0%,rgba(31,111,235,.38),transparent 55%),radial-gradient(ellipse at 90% 100%,rgba(14,165,233,.18),transparent 50%),linear-gradient(180deg,#06123a 0%,#081c52 100%)!important;padding:80px 0 88px}
-#respaldo .rp-hd{margin-bottom:38px}
+section#respaldo.rp{background:radial-gradient(ellipse at 15% 0%,rgba(31,111,235,.38),transparent 55%),radial-gradient(ellipse at 90% 100%,rgba(14,165,233,.18),transparent 50%),linear-gradient(180deg,#06123a 0%,#081c52 100%)!important;padding:56px 0 62px}
+#respaldo .rp-hd{margin-bottom:26px}
 #respaldo .rp-hd p{display:none!important}
-#respaldo .rp-hd h2{color:#fff!important;font-size:clamp(2.4rem,4.6vw,3.5rem)}
-#respaldo .rs{gap:22px}
-#respaldo .rs-c{padding:36px 28px 32px;border-radius:26px;box-shadow:0 22px 46px rgba(3,30,80,.3)}
-#respaldo .rs-f{width:108px;height:108px}
-#respaldo .rs-c h3{font-size:1.5rem;line-height:1.2}
-#respaldo .rs-c p{font-size:1.12rem;line-height:1.55}
-#respaldo .rs-l{font-size:1.1rem}
+#respaldo .rp-hd h2{color:#fff!important;font-size:clamp(2rem,3.6vw,2.7rem)}
+#respaldo .rs{gap:16px}
+#respaldo .rs-c{padding:24px 22px 22px;border-radius:22px;box-shadow:0 18px 38px rgba(3,30,80,.3)}
+#respaldo .rs-f{width:68px;height:68px}
+#respaldo .rs-c h3{font-size:1.2rem;line-height:1.2}
+#respaldo .rs-c p{font-size:1rem;line-height:1.5}
+#respaldo .rs-l{font-size:.95rem}
 /* tarjetas: icono en circulo azul con degradado, enlace en pastilla que se vuelve amarilla al pasar el mouse */
 #respaldo .rs-c{display:flex;flex-direction:column;align-items:flex-start;background:#fff!important;border:0!important;transition:transform .35s,box-shadow .35s}
 #respaldo .rs-c:hover{transform:translateY(-10px);box-shadow:0 34px 64px rgba(0,0,0,.5),0 0 0 3px rgba(255,183,3,.55)}
-#respaldo .rs-f{display:grid;place-items:center;background:linear-gradient(135deg,#1f6feb 0%,#0ea5e9 100%)!important;box-shadow:0 14px 28px rgba(31,111,235,.4);margin-bottom:22px;transition:background .35s,transform .35s}
-#respaldo .rs-f svg{width:44px;height:44px;fill:none!important;stroke:#fff!important;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;transition:stroke .35s}
+#respaldo .rs-f{display:grid;place-items:center;background:linear-gradient(135deg,#1f6feb 0%,#0ea5e9 100%)!important;box-shadow:0 14px 28px rgba(31,111,235,.4);margin-bottom:14px;transition:background .35s,transform .35s}
+#respaldo .rs-f svg{width:30px;height:30px;fill:none!important;stroke:#fff!important;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;transition:stroke .35s}
 #respaldo .rs-c:hover .rs-f{background:#ffb703!important;transform:scale(1.06) rotate(-4deg)}
 #respaldo .rs-c:hover .rs-f svg{stroke:#0a1630!important}
 #respaldo .rs-c h3{color:#07163a!important;margin:0 0 10px}
-#respaldo .rs-c p{color:#4a5d70!important;margin:0 0 24px}
-#respaldo .rs-l{margin-top:auto;display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:99px;background:#eaf2ff;color:#0a4fb8!important;font-weight:800;transition:background .3s,color .3s}
+#respaldo .rs-c p{color:#4a5d70!important;margin:0 0 16px}
+#respaldo .rs-l{margin-top:auto;display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:99px;background:#eaf2ff;color:#0a4fb8!important;font-weight:800;transition:background .3s,color .3s}
 #respaldo .rs-c:hover .rs-l{background:#ffb703;color:#0a1630!important}
 
 /* ===== Pie de pagina (diseño 2): azul muy oscuro con brillo a la izquierda ===== */
