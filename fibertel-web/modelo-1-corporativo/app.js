@@ -518,6 +518,21 @@ function Mountains() {
     h("path", { className: "fiber", d: r }), h("path", { className: "pulse", d: r }));
 }
 
+/* Te respaldamos: 4 tarjetas con foto, texto sobre la imagen y enlace */
+function Respaldo2() {
+  const C = [
+    ["Hogar", "Internet para tu casa", "Estudia, trabaja y disfruta sin cortes.", "slide-2", "Ver hogar", "#contacto"],
+    ["Empresas", "Enlaces para tu empresa", "Conexión estable para sedes y oficinas.", "slide-1", "Ver empresas", "#/servicios/internet-empresarial"],
+    ["Eventos", "Internet para eventos", "Conectividad temporal para ferias y transmisiones.", "caso-4", "Cotizar evento", wa("Hola, quiero cotizar internet para un evento")],
+    ["Soporte", "Soporte técnico local", "Técnicos en Arequipa y atención por WhatsApp.", "slide-4", "Contactar", wa("Hola, necesito soporte técnico")],
+  ];
+  return h("section", { id: "respaldo", className: "rp" }, h("div", { className: "wrap" },
+    h("div", { className: "rp-hd" }, h("h2", null, "Te respaldamos"), h("p", null, "Equipo técnico en Arequipa, de la instalación al soporte.")),
+    h("div", { className: "rp-g" }, C.map(([tag, t, d, img, btn, href]) => h("a", { key: t, className: "rp-c", href, ...(href.startsWith("http") ? { target: "_blank", rel: "noopener" } : {}) },
+      h("img", { src: `img/${img}.jpg`, alt: "", loading: "lazy", onError: (e) => (e.target.style.display = "none") }),
+      h("span", { className: "rp-t" }, tag),
+      h("div", { className: "rp-b" }, h("h3", null, t), h("p", null, d), h("span", { className: "rp-btn" }, btn, " →")))))));
+}
 function About() {
   const [ref, seen] = useInView();
   return h("section", { id: "empresa", className: "ab", ref }, h("div", { className: "wrap ab-g" },
@@ -617,7 +632,7 @@ function QuickLead() {
 function App() {
   useFX();
   const r = useHash();
-  return h(React.Fragment, null, h(Header), h("main", null, r.startsWith("#/servicios/internet-empresarial") ? h(Empresarial) : r.startsWith("#/nosotros/equipo") ? h(Equipo) : r.startsWith("#/nosotros") ? h(Nosotros) : h(React.Fragment, null, h(Hero), h(QuickLead), h(Coverage), h(Services), h(Ventajas), h(About), h(Casos))), h(Footer),
+  return h(React.Fragment, null, h(Header), h("main", null, r.startsWith("#/servicios/internet-empresarial") ? h(Empresarial) : r.startsWith("#/nosotros/equipo") ? h(Equipo) : r.startsWith("#/nosotros") ? h(Nosotros) : h(React.Fragment, null, h(Hero), h(QuickLead), h(Coverage), h(Services), h(Ventajas), h(Respaldo2), h(About), h(Casos))), h(Footer),
     h("div", { className: "fab" },
       h("a", { className: "c", href: "tel:+51982581941" }, "☎ ", h("span", null, h("small", null, "Llámanos al"), "982 581 941")),
       h("a", { className: "w", href: wa("Hola, quiero información de ventas") }, "✆ ", h("span", null, h("small", null, "WhatsApp"), "Ventas"))));
