@@ -596,7 +596,7 @@ function QuickLead() {
 function App() {
   useFX();
   const r = useHash();
-  return h(React.Fragment, null, h(Header), h("main", null, r.startsWith("#/servicios/internet-empresarial") ? h(Empresarial) : r.startsWith("#/nosotros/equipo") ? h(Equipo) : r.startsWith("#/nosotros") ? h(Nosotros) : h(React.Fragment, null, h(Hero), h(QuickLead), h(Coverage), h(Services), h(Ventajas), h(About), h(Respaldo), h(Casos)), h(Footer),
+  return h(React.Fragment, null, h(Header), h("main", null, r.startsWith("#/servicios/internet-empresarial") ? h(Empresarial) : r.startsWith("#/nosotros/equipo") ? h(Equipo) : r.startsWith("#/nosotros") ? h(Nosotros) : h(React.Fragment, null, h(Hero), h(QuickLead), h(Coverage), h(Services), h(Ventajas), h(About), h(Respaldo), h(Casos))), h(Footer),
     h("div", { className: "fab" },
       h("a", { className: "c", href: "tel:+51982581941" }, "☎ ", h("span", null, h("small", null, "Llámanos al"), "982 581 941")),
       h("a", { className: "w", href: wa("Hola, quiero información de ventas") }, "✆ ", h("span", null, h("small", null, "WhatsApp"), "Ventas"))));
