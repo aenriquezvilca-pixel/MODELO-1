@@ -323,7 +323,7 @@ const BICON = [
 const VIMG = ["servicio-4", "servicio-9", "servicio-6", "servicio-1"];
 function Ventajas() {
   return h("section", { id: "beneficios", className: "bp" }, h("div", { className: "wrap" },
-    h("div", { className: "bp-hd" }, h("h2", null, "Beneficios"), h("p", null, "Soluciones diseñadas para adaptarse a cualquier escenario operativo con la mejor conectividad.")),
+    h("div", { className: "bp-hd" }, h("h2", null, "Beneficios")),
     h("div", { className: "bp-g" }, VENT.map(([t, d], k) => h("article", { key: t },
       h("img", { src: `img/${VIMG[k]}.jpg`, alt: "", loading: "lazy", onError: (e) => (e.target.style.display = "none") }),
       h("div", { className: "bp-t" }, h("span", { "aria-hidden": true }, "0" + (k + 1)), h("h3", null, t), h("p", null, d)))))));
@@ -363,7 +363,7 @@ function VentajasV2() {
 function VentajasV1() {
   const [open, setOpen] = useState(-1);
   return h("section", { id: "beneficios", className: "bf" }, h("div", { className: "wrap" },
-    h("div", { className: "bf-hd" }, h("h2", null, "Beneficios"), h("p", null, "Soluciones diseñadas para adaptarse a cualquier escenario operativo con la mejor conectividad.")),
+    h("div", { className: "bf-hd" }, h("h2", null, "Beneficios")),
     h("div", { className: "bf-g" }, VENT.map(([t, d], k) => h("button", { key: t, type: "button", className: "bf-c", "aria-expanded": open === k, onClick: () => setOpen(open === k ? -1 : k) },
       h("span", { className: "bf-n", "aria-hidden": true }, "0" + (k + 1)),
       h("span", { className: "bf-i", "aria-hidden": true }, h("svg", { viewBox: "0 0 24 24" }, h("path", { d: BICON[k][0] }), BICON[k].slice(1).map(([cx, cy, r], j) => h("circle", { key: j, cx, cy, r })))),
