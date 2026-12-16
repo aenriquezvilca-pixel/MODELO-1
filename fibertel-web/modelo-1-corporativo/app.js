@@ -606,7 +606,7 @@ function Footer() {
     h("div", { className: "ft-g" },
       h("div", { className: "ft-b" },
         h("a", { className: "logo", href: "#inicio", "aria-label": "Fibertel Networks, inicio" }, h(Logo)),
-        h("p", null, "Soluciones de conectividad para empresas, eventos y proyectos que necesitan estabilidad, velocidad y soporte técnico confiable. Desde Arequipa llevamos fibra óptica y redes inalámbricas a hogares, negocios y entidades del Estado, con instalación y atención local. Nuestro equipo te acompaña desde la cotización hasta el soporte técnico, para que tu conexión no se detenga."),
+        h("p", null, "Llevamos internet de fibra óptica y enlaces inalámbricos a hogares, empresas y eventos en Arequipa, con técnicos locales que te acompañan en cada paso."),
         h("div", { className: "ft-btns" }, h("a", { className: "ft-w", href: wa("Hola, quiero información"), target: "_blank", rel: "noopener" }, "WhatsApp"), h("a", { className: "ft-c", href: "tel:+51982581941" }, "Contáctanos"))),
       h("div", null, h("h4", null, "Navegación"), h("ul", null, nav.map(([id, n]) => h("li", { key: id }, h("a", { href: "#" + id }, n))))),
       h("div", null, h("h4", null, "Servicios"), h("ul", null, serv.map((s) => h("li", { key: s }, h("a", { href: s === "Internet empresarial" ? "#/servicios/internet-empresarial" : "#servicios" }, s))))),

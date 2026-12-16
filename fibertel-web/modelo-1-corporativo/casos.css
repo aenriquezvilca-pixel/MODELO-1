@@ -12,4 +12,11 @@ section#casos .case .lg span{background:#e6f3f6!important;color:#07566a!importan
 section#casos .case footer{color:#5a7082!important;border-color:#e2ecf0!important}
 section#casos .case footer b{color:#08203a!important}
 /* Pie de página: texto de la marca más angosto y más largo */
-footer.ft .ft-b p{max-width:290px!important;line-height:1.7!important}
+footer.ft .ft-b p{max-width:none!important;line-height:1.7!important;font-size:.95rem!important}
+@media(min-width:900px){footer.ft .ft-g{grid-template-columns:minmax(0,2.2fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1.2fr)!important;column-gap:84px!important}footer.ft .ft-b p{max-width:400px!important}}
+/* Botones del pie: píldoras llenas, sin mayúsculas */
+footer.ft .ft-btns{display:flex;gap:12px;margin-top:22px}
+footer.ft .ft-w,footer.ft .ft-c{display:inline-flex;align-items:center;padding:13px 26px!important;border-radius:999px!important;border:0!important;font-size:.95rem!important;font-weight:800!important;letter-spacing:0!important;text-transform:none!important;transition:transform .2s,box-shadow .2s}
+footer.ft .ft-w{background:#25d366!important;color:#06301a!important;box-shadow:0 8px 20px rgba(37,211,102,.28)}
+footer.ft .ft-c{background:#fff!important;color:#08203a!important}
+footer.ft .ft-w:hover,footer.ft .ft-c:hover{transform:translateY(-2px)}
