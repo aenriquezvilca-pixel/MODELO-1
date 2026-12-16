@@ -331,6 +331,25 @@ header .wrap{transition:height .3s}
   .sl:has(.vid.ok)::after{display:none}
   .sl:has(.vid.ok) .pw{display:none}
 }
+
+/* ===== Quienes somos (nuevo diseño): texto y cifras a la izquierda, foto de Arequipa a la derecha, sin línea de color ===== */
+.ab{position:relative;overflow:hidden;padding:104px 0;color:#fff;background:radial-gradient(ellipse at 100% 0,rgba(31,111,235,.22),transparent 55%),linear-gradient(180deg,#071a2b,#0a2740)}
+.ab-g{display:grid;grid-template-columns:1.05fr .95fr;gap:64px;align-items:center}
+.ab-k{display:block;margin-bottom:18px;font:800 .8rem Manrope,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--acc)}
+.ab h2{max-width:15ch;margin-bottom:22px;font-size:clamp(2.1rem,4.4vw,3.4rem);color:#fff}
+.ab-p{max-width:50ch;font-size:1.08rem;line-height:1.75;color:#c4d8e3}
+.ab-s{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;margin-top:42px;border-top:1px solid rgba(255,255,255,.16)}
+.ab-s>div{padding:24px 28px 0 0;margin-right:28px;border-right:1px solid rgba(255,255,255,.16)}
+.ab-s>div:last-child{border-right:0;margin-right:0;padding-right:0}
+.ab-s b{display:block;font:800 clamp(1.7rem,3vw,2.4rem)/1.1 Manrope,sans-serif;letter-spacing:-.03em;color:var(--acc)}
+.ab-s span{display:block;max-width:18ch;margin-top:6px;font-size:.9rem;line-height:1.4;color:#a9c0cf}
+.ab-ph{position:relative;margin:0;aspect-ratio:4/5;overflow:hidden;border-radius:28px;box-shadow:0 34px 70px rgba(0,0,0,.5)}
+.ab-ph img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .9s cubic-bezier(.2,.8,.2,1),filter .5s}
+.ab-ph .vid2{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1s}
+.ab-ph .vid2.ok{opacity:1}
+.ab-ph::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,transparent 60%,rgba(3,10,18,.45))}
+.ab-ph:hover img{transform:scale(1.07);filter:saturate(1.25) brightness(1.08)}
+@media(max-width:900px){.ab{padding:72px 0}.ab-g{grid-template-columns:1fr;gap:40px}.ab-ph{aspect-ratio:16/10}.ab-s{grid-template-columns:1fr;gap:0}.ab-s>div{padding:18px 0;margin:0;border-right:0;border-bottom:1px solid rgba(255,255,255,.16)}.ab-s>div:last-child{border-bottom:0}}
 @media(max-width:520px){.lgo{height:38px}}
 
 /* ===== Menu FINAL: transparente sobre el video arriba; franja azul (como fibertel.com.pe) solo al bajar ===== */
