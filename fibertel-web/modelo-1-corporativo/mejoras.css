@@ -555,3 +555,19 @@ section#respaldo.rp{background:radial-gradient(ellipse at 15% 0%,rgba(31,111,235
 .ft-bot p{margin:0}
 @media(max-width:1000px){.ft-g{grid-template-columns:1fr 1fr}.ft-b{grid-column:1/-1}}
 @media(max-width:560px){.ft{padding:48px 0 110px}.ft-g{grid-template-columns:1fr}}
+
+/* ===== Te respaldamos (diseño 3): el mismo azul oscuro de Soluciones y un solo panel con 4 columnas ===== */
+section#respaldo.rp{background:radial-gradient(ellipse at 85% 0%,rgba(0,169,185,.18),transparent 50%),radial-gradient(ellipse at 0% 100%,rgba(31,111,235,.16),transparent 45%),#050d24!important}
+#respaldo .rs{display:grid!important;grid-template-columns:repeat(4,1fr);gap:1px!important;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.14);border-radius:26px;overflow:hidden}
+#respaldo .rs-c{background:#081431!important;border-radius:0!important;box-shadow:none!important;padding:30px 26px 28px!important;transition:background .3s}
+#respaldo .rs-c:hover{background:#0d1d45!important;transform:none!important;box-shadow:none!important}
+#respaldo .rs-f{width:60px!important;height:60px!important;border-radius:50%;background:rgba(95,224,238,.08)!important;border:1.5px solid rgba(95,224,238,.55);box-shadow:none!important;margin-bottom:18px}
+#respaldo .rs-f svg{width:28px!important;height:28px!important;stroke:#5fe0ee!important}
+#respaldo .rs-c:hover .rs-f{background:#ffb703!important;border-color:#ffb703;transform:none}
+#respaldo .rs-c:hover .rs-f svg{stroke:#0a1630!important}
+#respaldo .rs-c h3{color:#fff!important;font-size:1.22rem}
+#respaldo .rs-c p{color:#b4c3d4!important;font-size:1rem}
+#respaldo .rs-l{background:none!important;padding:0!important;color:#ffb703!important;font-size:.98rem;gap:10px;transition:gap .25s,color .25s}
+#respaldo .rs-c:hover .rs-l{background:none!important;color:#ffd166!important;gap:15px}
+@media(max-width:1000px){#respaldo .rs{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){#respaldo .rs{grid-template-columns:1fr}}
