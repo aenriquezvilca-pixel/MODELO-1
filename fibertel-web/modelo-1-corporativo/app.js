@@ -645,7 +645,30 @@ const QL = {
   Hogar: { img: "servicio-6", eb: "Fibertel Hogar", t: "Internet estable para toda tu familia", s: "Instalamos en tu casa y te acompañamos con soporte local.", n: "Tu nombre completo", b: "Solicitar para mi hogar" },
   Negocios: { img: "slide-1", eb: "Fibertel Negocios", t: "Tu negocio siempre conectado", s: "Internet confiable para cobrar, vender y atender sin interrupciones.", n: "Nombre del negocio o responsable", b: "Solicitar para mi negocio" },
 };
+/* Solicitud rápida (versión 2): etiquetas visibles, una foto por pestaña, botón centrado y nota debajo. */
+const QL2 = {
+  Empresas: { img: "slide-1", eb: "Fibertel Empresas", t: "Redes y enlaces que no se detienen", s: "Internet dedicado, redes entre sedes y soporte técnico en Arequipa.", nl: "Empresa o responsable", ph: "Ej. Constructora Misti S.A.C.", b: "Solicitar para mi empresa" },
+  Hogar: { img: "servicio-6", eb: "Fibertel Hogar", t: "Internet estable para toda tu familia", s: "Instalamos en tu casa y te acompañamos con soporte local.", nl: "Tu nombre", ph: "Ej. María Quispe", b: "Solicitar para mi hogar" },
+  Negocios: { img: "servicio-8", eb: "Fibertel Negocios", t: "Tu negocio siempre conectado", s: "Internet confiable para cobrar, vender y atender sin interrupciones.", nl: "Negocio o responsable", ph: "Ej. Bodega San José", b: "Solicitar para mi negocio" },
+};
 function QuickLead() {
+  const [k, setK] = useState("Negocios"), [f, setF] = useState({ n: "", c: "", d: "", z: DIST[0].n });
+  const q = QL2[k], on = (x) => (e) => setF({ ...f, [x]: e.target.value });
+  const send = (e) => { e.preventDefault(); open(wa(`Hola, soy ${f.n}. Quiero Fibertel ${k}. Celular: ${f.c}. Dirección: ${f.d}, ${f.z}.`), "_blank", "noopener"); };
+  const fld = (lb, el) => h("label", { className: "ql-f" }, h("span", null, lb), el);
+  return h("section", { className: "ql", id: "solicitar", style: { "--bg": `url(img/${q.img}.jpg)` } }, h("div", { className: "ql-in" },
+    h("span", { className: "ql-q" }, "¿Qué servicio necesitas?"),
+    h("div", { className: "ql-tabs", role: "tablist", "aria-label": "Tipo de cliente" }, Object.keys(QL2).map((t) => h("button", { key: t, type: "button", role: "tab", "aria-selected": k === t, onClick: () => setK(t) }, t))),
+    h("span", { className: "ql-eb" }, q.eb), h("h2", null, q.t), h("p", null, q.s),
+    h("form", { onSubmit: send },
+      fld(q.nl, h("input", { required: true, value: f.n, onChange: on("n"), autoComplete: "name", placeholder: q.ph })),
+      fld("Celular", h("input", { required: true, type: "tel", inputMode: "tel", value: f.c, onChange: on("c"), autoComplete: "tel", placeholder: "Ej. 982 581 941" })),
+      fld("Dirección del servicio", h("input", { required: true, value: f.d, onChange: on("d"), autoComplete: "street-address", placeholder: "Calle y número" })),
+      fld("Distrito", h("select", { value: f.z, onChange: on("z") }, DIST.map((d) => h("option", { key: d.id }, d.n)))),
+      h("button", { className: "btn cta", type: "submit" }, q.b),
+      h("small", { className: "ql-note" }, "Al enviar se abre WhatsApp con tus datos listos."))));
+}
+function QuickLeadV1() {
   const [k, setK] = useState("Negocios"), [f, setF] = useState({ n: "", c: "", d: "", z: DIST[0].n });
   const q = QL[k], on = (x) => (e) => setF({ ...f, [x]: e.target.value });
   const send = (e) => { e.preventDefault(); open(wa(`Hola, soy ${f.n}. Quiero Fibertel ${k}. Celular: ${f.c}. Dirección: ${f.d}, ${f.z}.`), "_blank", "noopener"); };

@@ -1,0 +1,25 @@
+/* Retoques finales (se carga al final para que nada los pise):
+   formulario rapido, transicion hacia cobertura, titulo de cobertura en una linea. */
+
+/* ---- Formulario rapido: mas bajo, con etiquetas y boton centrado ---- */
+section.ql{position:relative;isolation:isolate;padding:52px 20px 66px}
+section.ql::after{content:"";position:absolute;left:0;right:0;bottom:0;height:120px;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(14,34,54,0),#0e2236)}
+.ql .ql-in{max-width:860px}
+.ql-q{display:block;margin-bottom:10px;font-weight:600;font-size:.95rem;color:#dbe8f3}
+.ql .ql-tabs{margin-bottom:22px}
+.ql .ql-eb{margin-bottom:8px;font-size:.8rem;letter-spacing:.18em;color:#bff3f9}
+.ql h2{font-size:clamp(1.9rem,3.6vw,2.8rem);margin-bottom:10px}
+.ql p{margin-bottom:22px;font-size:1rem}
+.ql form{gap:12px 14px}
+.ql-f{display:grid;gap:6px;font-size:.85rem;font-weight:700;color:#e6eff7}
+.ql-f span{letter-spacing:.02em}
+.ql input,.ql select{padding:13px 16px}
+.ql .btn{justify-self:center;min-width:min(100%,380px);margin-top:6px;font-size:1.02rem}
+.ql-note{grid-column:1/-1;text-align:center;font-size:.85rem;color:#c3d3e0}
+@media(max-width:700px){section.ql{padding:44px 16px 56px}.ql .btn{min-width:100%}}
+
+/* ---- Cobertura: entra suave desde el formulario y el titulo cabe en una sola linea ---- */
+section.cx::before{content:"";position:absolute;left:0;right:0;top:0;height:140px;pointer-events:none;background:linear-gradient(180deg,#0e2236,rgba(14,34,54,0))}
+.cx .cx-h{max-width:none}
+.cx .cx-h .lead,.cx .cx-h p{max-width:none;text-wrap:balance}
+@media(min-width:900px){.cx h2{white-space:nowrap}}
