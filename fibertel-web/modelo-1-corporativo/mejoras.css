@@ -405,7 +405,7 @@ header .wrap{transition:height .3s}
 @media(max-width:860px){.hd.solid nav{background:#060d25;border-bottom:1px solid rgba(255,255,255,.1)}}
 
 /* ===== Barra superior: Empresas/Hogar/Negocios pegados a la izquierda y contacto/redes a la derecha ===== */
-.hd .top .wrap{display:flex;justify-content:space-between;align-items:center}
+.hd .top .wrap{max-width:none;width:100%;margin:0;padding-inline:clamp(18px,4vw,72px);display:flex;justify-content:space-between;align-items:center}
 
 /* ===== Beneficios (diseño 2): numeros completos y todo el texto siempre visible ===== */
 .bx{background:linear-gradient(180deg,#f3f8fb 0%,#fff 100%);padding:88px 0}
