@@ -405,7 +405,7 @@ header .wrap{transition:height .3s}
 @media(max-width:860px){.hd.solid nav{background:#060d25;border-bottom:1px solid rgba(255,255,255,.1)}}
 
 /* ===== Barra superior: Empresas/Hogar/Negocios pegados a la izquierda y contacto/redes a la derecha ===== */
-.hd .top .wrap{max-width:none;width:100%;margin:0;padding-inline:clamp(18px,4vw,72px);display:flex;justify-content:space-between;align-items:center}
+.hd .top .wrap{display:flex;justify-content:space-between;align-items:center}
 
 /* ===== Beneficios (diseño 2): numeros completos y todo el texto siempre visible ===== */
 .bx{background:linear-gradient(180deg,#f3f8fb 0%,#fff 100%);padding:88px 0}
@@ -592,3 +592,18 @@ section#respaldo.rp{background:radial-gradient(ellipse at 85% 0%,rgba(0,169,185,
 @media(max-width:1200px){.ft{padding-bottom:84px!important}}
 @media(max-width:1000px){.ft-g{grid-template-columns:1fr 1fr!important}}
 @media(max-width:560px){.ft-g{grid-template-columns:1fr!important}}
+
+/* ===== Portada: medidas afinadas (barra alineada, titulo mayor, subtitulo legible, letras mayores, texto mas arriba) ===== */
+@media(min-width:901px){
+  .hero .txt h1{font-size:clamp(2.6rem,4.3vw,4.4rem);max-width:24ch;line-height:1.05}
+  .hero .txt .d{font-size:clamp(1.1rem,1.35vw,1.3rem);max-width:52ch;color:#fff;font-weight:500}
+  .hero .sl{padding-top:130px;padding-bottom:170px}
+}
+.hero .txt h1,.hero .txt .d{text-shadow:0 2px 22px rgba(0,0,0,.65)}
+.hero .sl:has(.vid.ok)::before{background:linear-gradient(0deg,rgba(3,10,18,.65),transparent 40%),linear-gradient(90deg,rgba(3,10,18,.9),rgba(3,10,18,.6) 45%,rgba(3,10,18,.15) 85%)}
+@media(min-width:1181px){
+  .hd nav>a,.hd nav>.dd>a{font-size:1rem}
+  .hd nav a.btn{font-size:1rem;padding:13px 24px}
+  .top,.top .tseg button,.top .tl{font-size:.95rem}
+  .top .ic{width:17px;height:17px}
+}

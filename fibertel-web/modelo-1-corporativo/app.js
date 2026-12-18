@@ -558,7 +558,18 @@ function AboutV1() {
       h("div", { className: "stat" }, h("b", null, "Lun–Sáb"), h("span", null, "atención en oficina y por WhatsApp")))));
 }
 
+/* Historias de éxito (diseño compacto): una historia a la vez con foto, y pestañas con las 4 empresas */
 function Casos() {
+  const [i, setI] = useState(0), [c, n, r, q] = CASOS[i];
+  return h("section", { className: "white cs2", id: "casos" }, h("div", { className: "wrap" },
+    h("h2", null, "Historias de éxito"), h("p", { className: "lead" }, "Nuestros clientes hablan sobre cómo Fibertel impulsa sus negocios."),
+    h("div", { className: "cs2-b", key: i },
+      h(Photo, { src: `img/caso-${i + 1}.jpg`, alt: c, cls: "cs2-ph" }),
+      h("blockquote", null, h("p", null, "“" + q + "”"), h("footer", null, h("b", null, n || r), n ? r + ", " + c : c))),
+    h("div", { className: "cs2-t", role: "tablist", "aria-label": "Empresas" }, CASOS.map(([cc], k) =>
+      h("button", { key: cc, type: "button", role: "tab", "aria-selected": i === k, onClick: () => setI(k) }, h("img", { src: `img/caso-${k + 1}.jpg`, alt: "", loading: "lazy", onError: (e) => (e.target.style.display = "none") }), h("span", null, cc))))));
+}
+function CasosV1() {
   const tr = useRef(null);
   const mv = (d) => tr.current.scrollBy({ left: d * 460, behavior: reduce ? "auto" : "smooth" });
   return h("section", { className: "white", id: "casos" }, h("div", { className: "wrap" },
