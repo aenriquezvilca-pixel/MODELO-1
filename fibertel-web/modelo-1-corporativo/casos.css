@@ -11,6 +11,12 @@ section#casos .case .lg em{color:#08203a!important;font-style:normal}
 section#casos .case .lg span{background:#e6f3f6!important;color:#07566a!important}
 section#casos .case footer{color:#5a7082!important;border-color:#e2ecf0!important}
 section#casos .case footer b{color:#08203a!important}
+/* Historias: tarjetas mucho más anchas, con scroll lateral */
+section#casos .wrap{max-width:1360px!important}
+section#casos .track{display:flex!important;gap:24px!important;overflow-x:auto!important;scroll-snap-type:x mandatory;padding-bottom:18px}
+section#casos .case{flex:0 0 min(480px,86vw)!important;width:min(480px,86vw)!important;min-width:0!important;scroll-snap-align:start}
+section#casos .case .ph{height:260px!important}
+section#casos .case p{font-size:1.05rem!important;line-height:1.75!important}
 /* Pie de página: texto de la marca más angosto y más largo */
 footer.ft .ft-b p{max-width:none!important;line-height:1.7!important;font-size:.95rem!important}
 @media(min-width:900px){footer.ft .ft-g{grid-template-columns:minmax(0,2.2fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1.2fr)!important;column-gap:84px!important}footer.ft .ft-b p{max-width:400px!important}}
