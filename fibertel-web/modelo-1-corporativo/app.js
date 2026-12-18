@@ -34,10 +34,10 @@ const SERV = {
 };
 /* Textos tomados de fibertel.com.pe: confirmar con el cliente antes de publicar. */
 const CASOS = [
-  ["TRC Comercial", "Rodolfo Benites", "Jefe de Sucursal Sur", "Casi todo en la tienda requiere internet, y tiene que ser rápido."],
-  ["ICC Perú", "", "Jefe de TI", "Nos permitió mantener comunicación constante entre todas nuestras sedes."],
-  ["Familia Raptor", "", "Gerente General", "La estabilidad de la conexión fue clave para nuestro crecimiento."],
-  ["Cámara de Comercio Arequipa", "", "Presidente", "Fibertel es nuestro aliado estratégico en cada evento y feria anual."],
+  ["TRC Comercial", "Rodolfo Benites", "Jefe de Sucursal Sur", "Amo a Fibertel. Es fantástico por mil razones diferentes. Casi todo lo que hay aquí en la tienda requiere internet de una forma u otra, y eso es todo por Wi-Fi. Tienes que tenerlo y tiene que ser rápido."],
+  ["ICC Perú", "Representante ICC Perú", "Jefe de TI", "Fibertel nos permitió mantener comunicación constante entre todas nuestras sedes sin interrupciones. El soporte técnico es rápido y siempre disponible cuando más lo necesitamos."],
+  ["Familia Raptor", "Gerente General", "Director Comercial", "Desde que trabajamos con Fibertel, nuestra operación creció de forma sostenida. La estabilidad de la conexión fue clave para posicionarnos como líderes en nuestro sector."],
+  ["Cámara de Comercio Arequipa", "", "Presidente", "Fibertel es nuestro aliado estratégico en cada evento y feria anual. Su conectividad garantizada nos permite ofrecer una experiencia impecable a todos nuestros participantes."],
 ];
 /* Redes oficiales de Fibertel */
 const SOCIAL = [["f", "Facebook", "https://www.facebook.com/fibertel.pe"], ["IG", "Instagram", "https://www.instagram.com/fibertel.networks/"], ["▶", "YouTube", "https://www.youtube.com/@fibertelnetworks1787"]];
@@ -226,7 +226,7 @@ function Hero() {
     play && h("i", { className: "prog", key: i, style: { "--d": ms + "ms" } }),
     h("button", { className: "arr l", onClick: () => go(i - 1), "aria-label": "Anterior" }, "‹"),
     h("button", { className: "arr r", onClick: () => go(i + 1), "aria-label": "Siguiente" }, "›"),
-    h("a", { className: "cue", href: "#servicios" }, "0" + (i + 1) + " / 0" + n, h("b", { "aria-hidden": true }, "↓")),
+    
     h("div", { className: "dots" },
       SLIDES.map((_, k) => h("button", { key: k, "aria-label": "Ir a la diapositiva " + (k + 1), "aria-current": k === i, onClick: () => setI(k) })),
       h("button", { className: "pz", onClick: () => setPlay(!play), "aria-label": play ? "Pausar" : "Reproducir" }, play ? "❚❚" : "▶")));
@@ -562,7 +562,7 @@ function Casos() {
   const tr = useRef(null);
   const mv = (d) => tr.current.scrollBy({ left: d * 300, behavior: reduce ? "auto" : "smooth" });
   return h("section", { className: "white", id: "casos" }, h("div", { className: "wrap" },
-    h("div", { className: "head" }, h("div", null, h("h2", null, "Historias de éxito"), h("p", { className: "lead" }, "Clientes que ya trabajan con Fibertel.")),
+    h("div", { className: "head" }, h("div", null, h("h2", null, "Historias de éxito"), h("p", { className: "lead" }, "Nuestros clientes hablan sobre cómo Fibertel impulsa sus negocios.")),
       h("div", { className: "ctl" }, h("button", { onClick: () => mv(-1), "aria-label": "Anterior" }, "‹"), h("button", { onClick: () => mv(1), "aria-label": "Siguiente" }, "›"))),
     h("div", { className: "track", ref: tr, tabIndex: 0, "aria-label": "Historias de clientes" }, CASOS.map(([c, n, r, q], k) =>
       h("article", { className: "case", key: c },
