@@ -1,0 +1,17 @@
+/* Te respaldamos: 4 tarjetas separadas, con icono en cuadro de color y botón en píldora */
+section#respaldo.rp{padding:88px 0!important}
+section#respaldo .rp-hd{margin:0 0 44px!important;text-align:center!important}
+section#respaldo .rp-hd h2{margin:0!important;font-size:clamp(2rem,4vw,3rem)!important}
+section#respaldo .rs{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:22px!important;border:0!important;border-radius:0!important;background:none!important;overflow:visible!important;box-shadow:none!important}
+section#respaldo .rs-c{position:relative;display:flex!important;flex-direction:column!important;gap:12px;padding:30px 26px 26px!important;overflow:hidden;text-decoration:none;border:1px solid rgba(255,255,255,.16)!important;border-radius:24px!important;background:linear-gradient(165deg,rgba(255,255,255,.11),rgba(255,255,255,.03))!important;box-shadow:0 18px 40px rgba(0,0,0,.35)!important;transition:transform .3s,border-color .3s,box-shadow .3s}
+section#respaldo .rs-c::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:linear-gradient(90deg,#2fd6e6,#ffb703);opacity:0;transition:opacity .3s}
+section#respaldo .rs-c:hover{transform:translateY(-8px);border-color:rgba(47,214,230,.65)!important;box-shadow:0 28px 56px rgba(0,0,0,.5)!important}
+section#respaldo .rs-c:hover::before{opacity:1}
+section#respaldo .rs-f{display:grid!important;place-items:center;width:64px;height:64px;margin-bottom:6px;border:0!important;border-radius:18px!important;background:linear-gradient(135deg,#0aa5b8,#2fd6e6)!important}
+section#respaldo .rs-f svg{width:30px;height:30px;fill:none!important;stroke:#04202b!important;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+section#respaldo .rs-c h3{margin:6px 0 0!important;font-size:1.2rem!important;line-height:1.25;color:#fff!important}
+section#respaldo .rs-c p{flex:1;margin:0!important;line-height:1.6;color:#b9cddb!important}
+section#respaldo .rs-l{align-self:flex-start;margin-top:12px;padding:10px 18px;border-radius:999px;background:rgba(255,183,3,.15)!important;color:#ffc94d!important;font-size:.9rem;font-weight:800;transition:background .2s,color .2s}
+section#respaldo .rs-c:hover .rs-l{background:#ffb703!important;color:#08203a!important}
+@media(max-width:1000px){section#respaldo .rs{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:560px){section#respaldo .rs{grid-template-columns:1fr!important}}
